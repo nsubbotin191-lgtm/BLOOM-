@@ -103,9 +103,75 @@ body{background:radial-gradient(ellipse at 92% 2%,#30205255,transparent 34%),#09
 /* Fine-tune: move lesson text group further left */
 .hero-content{padding-left:2px!important}
 @media(max-width:480px){.hero-content{padding-left:2px!important}}
+
+/* BLYM full home-screen visual refresh */
+:root{--bg:#070511;--panel:#110d22;--panel2:#19112f;--line:#a77cff35;--text:#fbf9ff;--muted:#a59abf;--violet:#bd78ff;--violet2:#7048e8}
+body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),radial-gradient(ellipse at 8% 72%,#183b8b22,transparent 32%),#070511}
+.app{max-width:760px;padding:24px 20px 34px}
+.top{min-height:84px;margin:0 0 34px;align-items:center}
+.brand{gap:0}
+.brand-script{font-family:"Brush Script MT","Segoe Script",cursive;font-size:43px;font-weight:900;font-style:italic;letter-spacing:-2.5px;line-height:1;color:#fff;text-shadow:0 0 12px #c28aff80,0 0 28px #814bff55;min-width:145px}
+.brand>div:not(.brand-script){border-left:1px solid #c9a7ff88;padding-left:22px}
+.tag{font-size:10px;line-height:1.55;color:#d0c0eb;letter-spacing:2.6px;margin:0}
+.date{font-size:12px;padding:10px 14px;border:1px solid #9a6cff55;background:linear-gradient(135deg,#21153b,#100d20);box-shadow:0 0 22px #8b4cff18}
+.hello{font-size:30px;letter-spacing:-.7px;margin-bottom:6px}
+.sub{font-size:14px;margin-bottom:24px;color:#a79db9}
+.hero{aspect-ratio:1.56;min-height:0;border:1px solid #a477ff66;border-radius:28px;background:linear-gradient(135deg,#173b82 0%,#25175a 52%,#1b1038 100%);box-shadow:0 18px 55px #0008,0 0 35px #773cff25,inset 0 1px 0 #ffffff35;margin-bottom:27px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 77% 55%,#a33fff66,transparent 48%),linear-gradient(120deg,#1c3e83aa,transparent 48%)}
+.hero:after{content:"";position:absolute;z-index:-1;right:-16%;bottom:-55%;width:78%;height:100%;border:1px solid #d59aff75;border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 18px #b15cff88,0 0 55px #8b3cff66,inset 0 0 22px #a84cff44}
+.hero-art{opacity:.9}
+.hero-content{padding:27px 30px 24px!important}
+.eyebrow{font-size:12px;letter-spacing:2.5px;color:#e0c8ff}
+.hero-subject{margin-top:15px!important;gap:14px}
+.subject-accent{width:8px;height:68px;border-radius:12px;background:linear-gradient(180deg,#73c5ff,#a34cff);box-shadow:0 0 18px #a45bff88}
+.hero h2{font-size:36px;letter-spacing:-1px}
+.hero p{font-size:14px;margin-top:8px;color:#ded6f5}
+.hero-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto;padding-top:20px}
+.hero-countdown{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.small{font-size:12px;letter-spacing:2px;color:#dfd0ff;margin-bottom:5px}
+.timer{font-size:40px;letter-spacing:-1px;text-shadow:0 0 22px #c28aff55}
+.hero-state{font-size:16px!important;font-weight:600;color:#f0e5ff}
+.head{margin:0 0 14px}
+.head strong{font-size:19px}
+.link{font-size:13px;color:#8ebdff}
+.lesson,.today-item,.schedule-card{border:1px solid #a77cff35!important;background:linear-gradient(145deg,#17132b,#100d1e)!important;border-radius:20px!important;box-shadow:inset 0 1px 0 #ffffff08}
+.stats{gap:12px;margin-top:20px}
+.stat{position:relative;overflow:hidden;border:1px solid #9a72ff45;border-radius:20px;padding:16px;background:linear-gradient(140deg,#17142e,#100d20);box-shadow:inset 0 1px 0 #ffffff0b}
+.stat:nth-child(2){background:linear-gradient(140deg,#1c1236,#261044)}
+.stat:nth-child(3){background:linear-gradient(140deg,#12234a,#19112d)}
+.stat:nth-child(4){background:linear-gradient(140deg,#21123c,#11152d)}
+.stat .ico{font-size:22px}
+.num{font-size:26px;margin-top:6px}
+.label{font-size:12px}
+.bottom{background:#0b0818eF;border-top:1px solid #a77cff25;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:11px 0 calc(10px + env(safe-area-inset-bottom));}
+.nav{max-width:650px}
+.nav button{font-size:11px;gap:6px;padding:4px 12px}
+.nav button span:first-child{font-size:23px}
+.nav button.active{color:#d39aff;text-shadow:0 0 18px #a85cff88}
+.card{border:1px solid #9a72ff35;background:linear-gradient(145deg,#17132a,#100d1d);border-radius:20px}
+@media(max-width:480px){
+ .app{padding:19px 16px 30px}
+ .top{min-height:72px;margin-bottom:29px}
+ .brand-script{font-size:37px;min-width:120px}
+ .brand>div:not(.brand-script){padding-left:14px}
+ .tag{font-size:8px;letter-spacing:1.8px}
+ .date{font-size:10px;padding:9px 10px}
+ .hello{font-size:27px}
+ .hero{aspect-ratio:1.42;border-radius:25px}
+ .hero-content{padding:23px 22px 20px!important}
+ .eyebrow{font-size:10px;letter-spacing:2px}
+ .hero h2{font-size:32px}
+ .timer{font-size:35px}
+ .hero-state{font-size:14px!important}
+ .stats{gap:9px}
+ .stat{padding:13px;border-radius:17px}
+ .num{font-size:23px}
+ .label{font-size:10px}
+ .nav button{font-size:10px;padding:4px 8px}
+}
 </style></head>
 <body><main class="app">
-<header class="top"><div class="brand"><svg class="mark" viewBox="0 0 140 100" role="img" aria-label="BLYM logo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="blymTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8dfff"/><stop offset=".38" stop-color="#b35cff"/><stop offset=".78" stop-color="#7849f5"/><stop offset="1" stop-color="#5148e9"/></linearGradient><linearGradient id="blymBottom" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9254ed"/><stop offset=".5" stop-color="#3679fa"/><stop offset="1" stop-color="#35eaff"/></linearGradient><filter id="blymGlow" x="-45%" y="-50%" width="190%" height="210%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#blymGlow)" transform="translate(12 0)"><path d="M25 57 51 24Q56 17 67 17H108Q116 17 110 26L83 62Q78 69 67 69H12Q4 69 10 60Z" fill="url(#blymBottom)" stroke="#4aaaff" stroke-width="1.2"/><path d="M10 48 37 13Q42 6 53 6H103Q112 6 106 15L78 52Q73 59 62 59H12Q2 59 10 48Z" fill="url(#blymTop)" stroke="#ead1ff" stroke-width="1.6"/><path d="M0 0H16C28 0 29 12 19 16C32 19 28 34 16 34H0Z M6 6V13H16C22 13 23 6 16 6Z M6 20V28H16C22 28 23 20 16 20Z" transform="matrix(1 -0.08 -0.62 0.8 55 19)" fill="#fff1ff" fill-rule="evenodd" stroke="#fff" stroke-opacity=".32" stroke-width=".65" stroke-linejoin="round"/></g></svg><div><div class="wordmark">BLYM</div><div class="tag">YOUR SCHOOL SPACE</div></div></div><div class="date" id="date"></div></header>
+<header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
 <section class="page active" id="home"><h1 class="hello" id="greet">Привет! 👋</h1><p class="sub">Пусть сегодня всё получится.</p><div class="hero hero-prototype"><svg class="hero-art" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142d67"/><stop offset=".48" stop-color="#201b4c"/><stop offset="1" stop-color="#26123d"/></linearGradient><linearGradient id="heroEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#62baff"/><stop offset=".48" stop-color="#9a70ff"/><stop offset="1" stop-color="#df79ff"/></linearGradient><linearGradient id="heroWave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b6aff" stop-opacity=".05"/><stop offset=".48" stop-color="#b779ff" stop-opacity=".72"/><stop offset="1" stop-color="#4f9dff" stop-opacity=".08"/></linearGradient><radialGradient id="heroBloom" cx="70%" cy="48%" r="58%"><stop stop-color="#a44cff" stop-opacity=".45"/><stop offset="1" stop-color="#6b42ff" stop-opacity="0"/></radialGradient><filter id="heroGlow"><feGaussianBlur stdDeviation="9"/></filter></defs><rect width="900" height="520" rx="34" fill="url(#heroBg)"/><rect width="900" height="520" rx="34" fill="url(#heroBloom)"/><path d="M470 520C625 438 635 325 760 234S875 178 900 170V520Z" fill="url(#heroWave)" opacity=".8"/><path d="M430 520C590 455 655 408 735 292S845 172 900 160" fill="none" stroke="#b37aff" stroke-opacity=".38" stroke-width="2"/><path d="M505 520C660 458 690 357 790 263S865 210 900 198" fill="none" stroke="#75aaff" stroke-opacity=".22" stroke-width="1.5"/><path d="M500 520C650 446 665 338 785 242S865 177 900 168" fill="none" stroke="#c58cff" stroke-opacity=".22" stroke-width="18" filter="url(#heroGlow)"/></svg><div class="hero-content"><div class="eyebrow">ТВОЙ СЛЕДУЮЩИЙ УРОК</div><div class="hero-subject"><span class="subject-accent"></span><h2 id="next">Пока уроков нет</h2></div><p id="nextmeta">Добавь расписание, чтобы увидеть план.</p><div class="hero-bottom"><div class="hero-countdown"><div class="small" id="timerlabel">BLYM · ТВОЙ ДЕНЬ</div><div class="timer" id="timer">🌱</div></div><div class="hero-state" id="heroState">✦ Твой школьный день</div></div></div></div>
 <div class="head"><strong>Сегодня по плану</strong><button class="link" onclick="page('schedule')">Всё расписание →</button></div><div id="today"></div><div class="head home-task-heading"><strong>Домашние задания</strong><span class="label" id="homeTaskCount">0 осталось</span></div><div id="homeTasks"></div>
 <div class="stats"><div class="stat"><div class="ico">📚</div><div class="num" id="sLessons">0</div><div class="label">уроков сегодня</div></div><div class="stat"><div class="ico">✏️</div><div class="num" id="sTasks">0</div><div class="label">заданий осталось</div></div><div class="stat"><div class="ico">✓</div><div class="num" id="sDone">0</div><div class="label">выполнено</div></div><div class="stat"><div class="ico">☀️</div><div class="num" id="sProgress">0%</div><div class="label">прогресс</div></div></div></section>
