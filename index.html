@@ -737,22 +737,25 @@ async function sendTestNotification(){
  }catch(e){toast('Не удалось запланировать тестовое уведомление')}
 }
 function lessonNotificationId(key){let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}return 1000000000+(h>>>0)%1000000000}
-function syncLessonNotifications(){
+async function syncLessonNotifications(){
  const bridge=window.FreeApp;if(!bridge||typeof bridge.scheduleNotification!=='function')return;
  const profile=data.profile||(data.profile={name:'',accent:'purple'}),old=Array.isArray(profile.lessonNotificationIds)?profile.lessonNotificationIds:[];
  if(!profile.notifications){old.forEach(n=>{try{bridge.cancelNotification(Number(n))}catch(e){}});profile.lessonNotificationIds=[];try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}return}
  const now=new Date(),todayIndex=(now.getDay()+6)%7,weekMs=7*24*60*60*1000,nextIds=[];
- (data.lessons||[]).forEach(lesson=>{
-  if(!lesson.id||!Number.isInteger(Number(lesson.day))||!/^([01]\d|2[0-3]):[0-5]\d$/.test(lesson.start||''))return;
+ for(const lesson of (data.lessons||[])){
+  if(!lesson.id||!Number.isInteger(Number(lesson.day))||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(lesson.start||''))continue;
   const [hh,mm]=lesson.start.split(':').map(Number),dayOffset=(Number(lesson.day)-todayIndex+7)%7;
-  const minutes=5;
-  const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+dayOffset,hh,mm-minutes,0,0);
+  const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+dayOffset,hh,mm-5,0,0);
   if(at<=now)at.setTime(at.getTime()+weekMs);
-  const notificationId=lessonNotificationId(String(lesson.id)+'|before|5');nextIds.push(notificationId);
-  const title=(lesson.title||'Урок')+' — 5 минут до начала урока';
+  const notificationId=lessonNotificationId(String(lesson.id)+'|before|5');
+  const title=(lesson.title||'Урок')+' — 5 минут до начала урока 🔔';
   const body=lesson.room?'Кабинет '+lesson.room:'Начало в '+lesson.start;
-  try{bridge.scheduleNotification(title,body,Math.max(1000,at.getTime()-now.getTime()),{id:notificationId,repeatMs:weekMs,exact:true})}catch(e){}
- });
+  try{
+   const result=bridge.scheduleNotification(title,body,Math.max(1000,at.getTime()-now.getTime()),{id:notificationId,repeatMs:weekMs,exact:true});
+   if(result&&typeof result.then==='function')await result;
+   nextIds.push(notificationId);
+  }catch(e){console.warn('BLYM: не удалось запланировать урок '+(lesson.title||lesson.id),e)}
+ }
  old.filter(n=>!nextIds.includes(Number(n))).forEach(n=>{try{bridge.cancelNotification(Number(n))}catch(e){}});
  profile.lessonNotificationIds=nextIds;
  try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
