@@ -330,33 +330,61 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
 .quick-action{font-size:9px;min-height:94px}
 .quick-icon{font-size:23px}
 }
+
+/* Day overview card inspired by the green reference, restyled for BLYM */
+.hero.hero-day-card{min-height:0!important;aspect-ratio:auto!important;padding:0!important;overflow:hidden!important;border:1px solid #9864e4aa!important;border-radius:28px!important;background:linear-gradient(135deg,#101d52,#21134d 62%,#38136a)!important;box-shadow:0 12px 40px #5527a344,inset 0 1px 0 #ffffff20!important}
+.hero.hero-day-card .hero-art{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.hero.hero-day-card .hero-content{position:relative;z-index:1;padding:22px 22px 18px!important;display:flex;flex-direction:column;gap:0}
+.day-card-date{font-size:13px;color:#c5b5e7;text-transform:capitalize;margin-bottom:3px}
+.day-card-clock{display:flex;align-items:baseline;gap:5px;font-weight:800;font-size:clamp(48px,13vw,68px);letter-spacing:-3px;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 24px #a76bff55}
+.day-card-clock small{font-size:clamp(17px,5vw,24px);letter-spacing:0;color:#bd8aff}
+.day-card-status{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:17px 0;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20}
+.day-card-status-copy{min-width:0;flex:1}
+.day-card-status .eyebrow{font-size:10px;letter-spacing:2px;color:#c5a5ff;font-weight:800}
+.day-card-status h2{font-size:clamp(21px,5.5vw,29px);line-height:1.12;margin:9px 0 7px;color:#fff}
+.day-card-status p{font-size:12px;line-height:1.5;color:#d4c9e8;margin:0;max-width:250px}
+.day-progress{position:relative;flex:0 0 104px;width:104px;height:104px;display:grid;place-items:center}
+.day-progress svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.day-progress circle{fill:none;stroke-width:7}
+.day-progress .progress-track{stroke:#ffffff20}
+.day-progress .progress-value{stroke:#bd83ff;stroke-linecap:round;stroke-dasharray:301.6;stroke-dashoffset:0;filter:drop-shadow(0 0 5px #b56cff)}
+.day-progress-label{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.day-progress-label b{font-size:21px;color:#fff}
+.day-progress-label span{font-size:9px;line-height:1.2;color:#c7b5e4;max-width:70px}
+.day-card-times{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px}
+.day-card-times>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.day-card-times>div+div{text-align:right}
+.day-card-times span{font-size:9px;letter-spacing:1.2px;color:#b9a5dc}
+.day-card-times b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+.home-timeline-dot{width:5px;height:36px;border:0;border-radius:9px;background:linear-gradient(180deg,#7cc9ff,#a75cff);box-shadow:0 0 12px #9b63ff66}
+.home-timeline-row.is-current .home-timeline-dot{width:5px;height:42px;background:linear-gradient(180deg,#7cc9ff,#b45cff);box-shadow:0 0 14px #a76bff}
+.home-timeline-row{grid-template-columns:112px 5px minmax(0,1fr) auto}
+@media(max-width:420px){
+.hero.hero-day-card .hero-content{padding:19px 17px 16px!important}
+.day-card-clock{font-size:56px}
+.day-card-status{gap:7px;margin-top:17px;padding:14px 0}
+.day-progress{flex-basis:88px;width:88px;height:88px}
+.day-progress-label b{font-size:18px}
+.day-card-status h2{font-size:22px}
+.day-card-times b{font-size:20px}
+.home-timeline-row{grid-template-columns:94px 5px minmax(0,1fr) auto}
+}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
 <section class="page active" id="home">
 <h1 class="hello" id="greet">Привет! 👋</h1><p class="sub">Пусть сегодня всё получится.</p>
-<div class="hero hero-prototype">
-<svg class="hero-art" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-<linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101c59"/><stop offset=".52" stop-color="#171344"/><stop offset="1" stop-color="#35105d"/></linearGradient>
-<radialGradient id="heroGlow" cx="92%" cy="8%" r="75%"><stop stop-color="#b34cff" stop-opacity=".8"/><stop offset="1" stop-color="#6b42ff" stop-opacity="0"/></radialGradient>
-<linearGradient id="heroWave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a56aff" stop-opacity=".02"/><stop offset=".55" stop-color="#a95aff" stop-opacity=".7"/><stop offset="1" stop-color="#6b8dff" stop-opacity=".18"/></linearGradient>
-<linearGradient id="heroLine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f6aff"/><stop offset="1" stop-color="#d78cff"/></linearGradient>
-<filter id="heroSoftGlow"><feGaussianBlur stdDeviation="13"/></filter></defs>
-<rect width="900" height="520" rx="38" fill="url(#heroBg)"/><rect width="900" height="520" rx="38" fill="url(#heroGlow)"/>
-<path d="M430 520C610 470 690 430 755 320S850 150 900 132V520Z" fill="url(#heroWave)"/>
-<path d="M420 520C610 455 680 400 758 292S860 154 900 140" fill="none" stroke="#c28aff" stroke-opacity=".55" stroke-width="2"/>
-<path d="M480 520C650 465 720 405 795 300S875 184 900 174" fill="none" stroke="#8c9aff" stroke-opacity=".32" stroke-width="2"/>
-<path d="M430 520C610 455 680 400 758 292S860 154 900 140" fill="none" stroke="#b65dff" stroke-opacity=".48" stroke-width="18" filter="url(#heroSoftGlow)"/>
-</svg>
+<div class="hero hero-prototype hero-day-card">
+<svg class="hero-art" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101c59"/><stop offset=".52" stop-color="#171344"/><stop offset="1" stop-color="#35105d"/></linearGradient><radialGradient id="heroGlow" cx="92%" cy="8%" r="75%"><stop stop-color="#b34cff" stop-opacity=".8"/><stop offset="1" stop-color="#6b42ff" stop-opacity="0"/></radialGradient><linearGradient id="heroWave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a56aff" stop-opacity=".02"/><stop offset=".55" stop-color="#a95aff" stop-opacity=".7"/><stop offset="1" stop-color="#6b8dff" stop-opacity=".18"/></linearGradient></defs><rect width="900" height="520" rx="38" fill="url(#heroBg)"/><rect width="900" height="520" rx="38" fill="url(#heroGlow)"/><path d="M430 520C610 470 690 430 755 320S850 150 900 132V520Z" fill="url(#heroWave)"/></svg>
 <div class="hero-content">
-<div class="eyebrow">ТВОЙ СЛЕДУЮЩИЙ УРОК</div>
-<div class="hero-subject"><span class="subject-accent"></span><h2 id="next">Пока уроков нет</h2></div>
-<p id="nextmeta">Добавь расписание, чтобы увидеть план.</p>
-<div class="hero-bottom">
-<button class="hero-action" type="button" onclick="page('schedule')"><span class="hero-action-icon" aria-hidden="true">☾</span><span id="heroState">Время отдохнуть</span><span class="hero-action-time" id="timer"></span></button>
-<div class="hero-coffee" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><path d="M25 47h61v25c0 18-13 31-31 31S25 90 25 72V47Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M86 54h9c11 0 15 8 12 17-2 7-8 11-17 11" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M42 35c-7-10 8-12 1-24M62 35c-7-10 8-12 1-24M80 35c-7-10 8-12 1-24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
-<div class="hero-countdown" hidden><div class="small" id="timerlabel">BLYM · ТВОЙ ДЕНЬ</div></div>
-</div></div></div>
+<div class="day-card-date" id="dayCardDate">Понедельник, 26 декабря</div>
+<div class="day-card-clock"><span id="dayCardClock">13:11</span><small id="dayCardSeconds">00</small></div>
+<div class="day-card-status">
+<div class="day-card-status-copy"><div class="eyebrow">ТВОЙ ШКОЛЬНЫЙ ДЕНЬ</div><h2 id="dayCardTitle">На сегодня всё!</h2><p id="dayCardSubtitle">Уроки на сегодня закончились. Можно отдохнуть!</p></div>
+<div class="day-progress"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" class="progress-track"/><circle cx="60" cy="60" r="48" class="progress-value" id="dayProgressRing"/></svg><div class="day-progress-label"><b id="dayProgressPercent">100%</b><span id="dayProgressCaption">день завершён</span></div></div>
+</div>
+<div class="day-card-times"><div><span>ПЕРВЫЙ УРОК</span><b id="dayFirstLesson">—</b></div><div><span>КОНЕЦ УРОКОВ</span><b id="dayLastLesson">—</b></div></div>
+</div></div>
 <div class="head"><strong>Сегодня по плану</strong><button class="link" onclick="page('schedule')">Всё расписание →</button></div>
 <div class="home-overview"><div id="today"></div><div id="homeTasks"></div></div>
 <div class="home-task-count" id="homeTaskCount" hidden>0 осталось</div>
@@ -392,16 +420,16 @@ let now=new Date(),clock=now.toTimeString().slice(0,5),list=data.lessons.filter(
 document.getElementById('date').textContent=now.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'});
 let hour=now.getHours()+now.getMinutes()/60,greeting=hour>=6&&hour<10.5?'Доброе утро':hour>=10.5&&hour<15?'Добрый день':hour>=15&&hour<22?'Добрый вечер':'Доброй ночи';
 document.getElementById('greet').textContent=greeting+(data.profile.name?', '+esc(data.profile.name):'')+'! 👋';
-document.getElementById('next').textContent=featured?featured.title:'На сегодня всё!';
-document.querySelector('.hero').classList.toggle('hero-empty',!featured);
-document.getElementById('nextmeta').innerHTML=featured?esc(featured.start)+' — '+esc(featured.end)+(featured.room?' · Каб. '+esc(featured.room):'')+(featured.teacher?'<br><span class="hero-teacher">♙ '+esc(featured.teacher)+'</span>':''): 'Уроки на сегодня закончились. Можно отдохнуть!';
-document.getElementById('timerlabel').textContent=current?'ДО КОНЦА УРОКА':next?'ДО НАЧАЛА УРОКА':'BLYM · ТВОЙ ДЕНЬ';
-document.getElementById('timer').textContent=current?until(current.end):next?until(next.start):'';
-let state=document.getElementById('heroState');state.textContent=current?'Сейчас идёт урок':next?'Скоро начнётся':'Время отдохнуть';state.classList.toggle('live',!!current);
-document.getElementById('today').innerHTML=list.length?'<div class="home-timeline">'+list.map((x,i)=>'<div class="home-timeline-row '+(x.id===(current||next||{}).id?'is-current':'')+'"><div class="home-time">'+esc(x.start)+' – '+esc(x.end)+'</div><div class="home-timeline-dot"></div><div class="home-timeline-info"><b>'+esc(x.title)+'</b><span>'+(x.room?'Каб. '+esc(x.room):'')+(x.teacher?(x.room?' · ':'')+esc(x.teacher):'')+'</span></div>'+(x.id===(current||next||{}).id?'<span class="now-pill">'+(current?'Сейчас':'Далее')+'</span>':'')+'</div>').join('')+'</div>':'<div class="empty"><b>Пока пусто</b>Добавь расписание на неделю.</div>';
-let tasks=[...data.tasks].sort((a,b)=>(a.done===b.done?String(a.due||'').localeCompare(String(b.due||'')):a.done?1:-1)),active=tasks.filter(x=>!x.done),shown=active.slice(0,3);
-document.getElementById('homeTaskCount').textContent=active.length+' осталось';
-document.getElementById('homeTasks').innerHTML='<div class="home-task-heading"><div><b>Домашние задания</b><span>'+active.length+' активных</span></div><button type="button" onclick="page(\'homework\')">Все задания →</button></div>'+(shown.length?'<div class="home-task-list">'+shown.map(x=>'<div class="home-task-card '+(x.done?'completed':'')+'"><button class="check" onclick="toggleTask(\''+x.id+'\')"></button><span class="home-task-stripe"></span><div class="taskbody"><div class="task-subject">'+esc(x.subject||'Задание')+'</div><div class="tasktitle">'+esc(x.title||'Без названия')+'</div><div class="taskmeta">'+(x.due?'До '+new Date(x.due+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'Без срока')+'</div></div></div>').join('')+'</div>':'<div class="empty"><b>Домашних заданий пока нет 🌱</b>Нажми + у нужного урока, чтобы добавить задание.</div>')+(active.length>3?'<button class="home-more-tasks" onclick="page(\'homework\')">Показать ещё '+(active.length-3)+'</button>':'');
+document.getElementById('dayCardDate').textContent=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('dayCardClock').textContent=now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',hour12:false});
+document.getElementById('dayCardSeconds').textContent=String(now.getSeconds()).padStart(2,'0');
+let first=list[0],last=list[list.length-1],finished=list.length&&clock>=last.end,percent=100,caption='день завершён',headline='На сегодня всё!',subline='Уроки на сегодня закончились. Можно отдохнуть!';
+if(list.length&&!finished){let firstM=+first.start.slice(0,2)*60 + +first.start.slice(3),nowM=now.getHours()*60+now.getMinutes(),lastM=+last.end.slice(0,2)*60 + +last.end.slice(3);if(nowM<firstM){let mins=firstM-nowM;percent=Math.max(0,Math.min(100,Math.round((1-mins/Math.max(1,lastM-nowM))*100)));caption='до первого урока';headline='Скоро начнём';subline='Первый урок начнётся в '+first.start;}else{let mins=Math.max(0,lastM-nowM);percent=Math.max(0,Math.min(100,Math.round((1-mins/Math.max(1,lastM-firstM))*100)));caption='школьный день';headline=current?'Сейчас урок':'Между уроками';subline=current?'Сейчас идёт '+current.title+'. До конца в '+current.end+'.':'Следующий урок в '+(next?next.start:'—')+'.';}}
+if(!list.length){headline='Пока нет расписания';subline='Добавь уроки на неделю — и здесь появится план дня.';caption='нет данных';percent=0;}
+document.getElementById('dayCardTitle').textContent=headline;document.getElementById('dayCardSubtitle').textContent=subline;document.getElementById('dayProgressPercent').textContent=percent+'%';document.getElementById('dayProgressCaption').textContent=caption;document.getElementById('dayProgressRing').style.strokeDashoffset=String(301.6-(301.6*percent/100));document.getElementById('dayFirstLesson').textContent=first?first.start:'—';document.getElementById('dayLastLesson').textContent=last?last.end:'—';
+document.getElementById('next').textContent=featured?featured.title:'На сегодня всё!';document.querySelector('.hero').classList.toggle('hero-empty',!featured);document.getElementById('nextmeta').textContent=featured?featured.start+' — '+featured.end+(featured.room?' · Каб. '+featured.room:''):'Уроки на сегодня закончились. Можно отдохнуть!';document.getElementById('timerlabel').textContent=current?'ДО КОНЦА УРОКА':next?'ДО НАЧАЛА УРОКА':'BLYM · ТВОЙ ДЕНЬ';document.getElementById('timer').textContent=current?until(current.end):next?until(next.start):'';let state=document.getElementById('heroState');state.textContent=current?'Сейчас идёт урок':next?'Скоро начнётся':'Время отдохнуть';state.classList.toggle('live',!!current);
+document.getElementById('today').innerHTML=list.length?'<div class="home-timeline">'+list.map(x=>'<div class="home-timeline-row '+(x.id===(current||next||{}).id?'is-current':'')+'"><div class="home-time">'+esc(x.start)+' – '+esc(x.end)+'</div><div class="home-timeline-dot"></div><div class="home-timeline-info"><b>'+esc(x.title)+'</b><span>'+(x.room?'Каб. '+esc(x.room):'')+(x.teacher?(x.room?' · ':'')+esc(x.teacher):'')+'</span></div>'+(x.id===(current||next||{}).id?'<span class="now-pill">'+(current?'Сейчас':'Далее')+'</span>':'')+'</div>').join('')+'</div>':'<div class="empty"><b>Пока пусто</b>Добавь расписание на неделю.</div>';
+let tasks=[...data.tasks].sort((a,b)=>(a.done===b.done?String(a.due||'').localeCompare(String(b.due||'')):a.done?1:-1)),active=tasks.filter(x=>!x.done),shown=active.slice(0,3);document.getElementById('homeTaskCount').textContent=active.length+' осталось';document.getElementById('homeTasks').innerHTML='<div class="home-task-heading"><div><b>Домашние задания</b><span>'+active.length+' активных</span></div><button type="button" onclick="page(\'homework\')">Все задания →</button></div>'+(shown.length?'<div class="home-task-list">'+shown.map(x=>'<div class="home-task-card '+(x.done?'completed':'')+'"><button class="check" onclick="toggleTask(\''+x.id+'\')"></button><span class="home-task-stripe"></span><div class="taskbody"><div class="task-subject">'+esc(x.subject||'Задание')+'</div><div class="tasktitle">'+esc(x.title||'Без названия')+'</div><div class="taskmeta">'+(x.due?'До '+new Date(x.due+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'Без срока')+'</div></div></div>').join('')+'</div>':'<div class="empty"><b>Домашних заданий пока нет 🌱</b>Нажми + у нужного урока, чтобы добавить задание.</div>')+(active.length>3?'<button class="home-more-tasks" onclick="page(\'homework\')">Показать ещё '+(active.length-3)+'</button>':'');
 let done=tasks.filter(x=>x.done).length;document.getElementById('sLessons').textContent=list.length;document.getElementById('sTasks').textContent=active.length;document.getElementById('sDone').textContent=done;document.getElementById('sProgress').textContent=tasks.length?Math.round(done/tasks.length*100)+'%':'0%';
 }
 function until(t){let [h,m]=t.split(':').map(Number),d=new Date();let target=new Date();target.setHours(h,m,0,0);let n=Math.max(0,Math.round((target-d)/60000));return n>=60?Math.floor(n/60)+' ч '+n%60+' мин':n+' мин'}
@@ -429,5 +457,5 @@ async function enableNotifications(){if(!('Notification'in window)){toast('Ув�
 let reminderTimer;function scheduleReminder(){clearTimeout(reminderTimer);if(!data.profile.notifications||!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),upcoming=data.lessons.filter(l=>l.day===((now.getDay()+6)%7)).map(l=>({l,at:new Date(now.toDateString()+' '+l.start)})).filter(x=>x.at>now).sort((a,b)=>a.at-b.at)[0];if(upcoming){let delay=upcoming.at-now-10*60000;if(delay>0)reminderTimer=setTimeout(()=>new Notification('Скоро урок: '+upcoming.l.title,{body:'Начало в '+upcoming.l.start+(upcoming.l.room?' · кабинет '+upcoming.l.room:'')}),delay)}}
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='blym-backup.json';a.click();URL.revokeObjectURL(u)}
 function restoreBackup(input){let file=input.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v.lessons)||!Array.isArray(v.tasks))throw 0;data=v;data.profile=data.profile||{name:'',accent:'purple'};save();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}};r.readAsText(file)}
-function render(){renderHome();renderSchedule();renderTasks();document.getElementById('profileInput').value=data.profile.name||'';document.getElementById('profilePreview').textContent=(data.profile.name||'Мой BLYM')+' 🌱';setAccentVisual()}function setAccentVisual(){let a=data.profile.accent||'purple';document.documentElement.dataset.accent=['purple','blue','pink','green'].includes(a)?a:'purple';document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===a));let n=document.getElementById('notificationToggle');if(n)n.classList.toggle('on',!!data.profile.notifications)}render();setInterval(()=>{renderHome();scheduleReminder()},30000);
+function render(){renderHome();renderSchedule();renderTasks();document.getElementById('profileInput').value=data.profile.name||'';document.getElementById('profilePreview').textContent=(data.profile.name||'Мой BLYM')+' 🌱';setAccentVisual()}function setAccentVisual(){let a=data.profile.accent||'purple';document.documentElement.dataset.accent=['purple','blue','pink','green'].includes(a)?a:'purple';document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===a));let n=document.getElementById('notificationToggle');if(n)n.classList.toggle('on',!!data.profile.notifications)}render();setInterval(()=>{renderHome();scheduleReminder()},1000);
 </script></body></html>
