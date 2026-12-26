@@ -759,5 +759,19 @@ function syncLessonNotifications(){
 }
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='blym-backup.json';a.click();URL.revokeObjectURL(u)}
 function restoreBackup(input){let file=input.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v.lessons)||!Array.isArray(v.tasks))throw 0;data=v;data.profile=data.profile||{name:'',accent:'purple'};save();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}};r.readAsText(file)}
-function render(){renderHome();renderSchedule();renderTasks();renderProfile();setAccentVisual()}function setAccentVisual(){let a=data.profile.accent||'purple';document.documentElement.dataset.accent=['purple','blue','pink','green','orange'].includes(a)?a:'purple';document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===a));let n=document.getElementById('notificationToggle');if(n)n.classList.toggle('on',!!data.profile.notifications);setBackgroundVisual()}render();if(window.FreeApp){if(window.FreeApp.permissionStatus&&window.FreeApp.permissionStatus('notifications')==='granted'&&data.profile.notifications)syncLessonNotifications();window.addEventListener('freeappready',syncLessonNotifications,{once:true})}setInterval(()=>{renderHome()},1000);
+async function scheduleOneTimeLessonTest(){
+ const flag='blym-russian-5min-test-sent-v1';
+ try{
+  if(localStorage.getItem(flag)==='1')return;
+  const bridge=window.FreeApp;
+  if(!bridge||typeof bridge.scheduleNotification!=='function')return;
+  if(bridge.permissionStatus&&bridge.permissionStatus('notifications')!=='granted')return;
+  const testId=lessonNotificationId('blym-russian-5min-one-time-test');
+  const result=bridge.scheduleNotification('Русский язык — 5 минут до начала урока 🔔','Кабинет 201',5000,{id:testId,exact:true});
+  if(result&&typeof result.then==='function')await result;
+  localStorage.setItem(flag,'1');
+ }catch(e){console.warn('BLYM one-time notification test failed',e)}
+}
+function onFreeAppReady(){if(window.FreeApp&&window.FreeApp.permissionStatus&&window.FreeApp.permissionStatus('notifications')==='granted'&&data.profile.notifications)syncLessonNotifications();scheduleOneTimeLessonTest()}
+function render(){renderHome();renderSchedule();renderTasks();renderProfile();setAccentVisual()}function setAccentVisual(){let a=data.profile.accent||'purple';document.documentElement.dataset.accent=['purple','blue','pink','green','orange'].includes(a)?a:'purple';document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===a));let n=document.getElementById('notificationToggle');if(n)n.classList.toggle('on',!!data.profile.notifications);setBackgroundVisual()}render();if(window.FreeApp)onFreeAppReady();else window.addEventListener('freeappready',onFreeAppReady,{once:true});setInterval(()=>{renderHome()},1000);
 </script></body></html>
