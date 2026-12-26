@@ -390,6 +390,11 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
 .hero.hero-day-card .subject-accent,.hero.hero-day-card .day-card-status:before{display:none!important;visibility:hidden!important}
 .hero.hero-day-card .day-card-clock{position:relative;z-index:2}
 .hero.hero-day-card .day-card-status{position:relative;z-index:2;clear:both}
+
+/* Clean BLYM wordmark: remove both vertical separators */
+.top:before,.top:after{display:none!important;content:none!important}
+.brand>div:not(.brand-script){border-left:0!important;padding-left:14px!important}
+.brand{gap:0!important}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
