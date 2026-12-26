@@ -742,21 +742,40 @@ function checkScheduledNotifications(){
  const out=document.getElementById('notificationDiagnostics');
  if(!out)return;
  out.style.display='block';
- const bridge=window.FreeApp;
+ const bridge=window.FreeApp,lines=[];
  if(!bridge){out.textContent='FreeApp: мост не найден. Открой BLYM как APK.';return}
- const lines=[];
- try{lines.push('Разрешение: '+(typeof bridge.permissionStatus==='function'?bridge.permissionStatus('notifications'):'API недоступен'))}catch(e){lines.push('Ошибка проверки разрешения: '+String(e))}
- lines.push('Уведомления включены в BLYM: '+!!data.profile.notifications);
- lines.push('ID, сохранённые BLYM: '+JSON.stringify(data.profile.lessonNotificationIds||[]));
- if(typeof bridge.scheduledNotifications!=='function'){lines.push('scheduledNotifications(): API недоступен')}
- else{
+ const lessons=Array.isArray(data.lessons)?data.lessons:[];
+ const ids=Array.isArray(data.profile.lessonNotificationIds)?data.profile.lessonNotificationIds:[];
+ lines.push('РАЗРЕШЕНИЕ: '+(typeof bridge.permissionStatus==='function'?bridge.permissionStatus('notifications'):'API недоступен'));
+ lines.push('Уведомления BLYM: '+(data.profile.notifications?'включены':'выключены'));
+ lines.push('scheduleNotification: '+typeof bridge.scheduleNotification);
+ lines.push('scheduledNotifications: '+typeof bridge.scheduledNotifications);
+ lines.push('cancelNotification: '+typeof bridge.cancelNotification);
+ lines.push('Уроков в расписании: '+lessons.length);
+ lines.push('Сохранённых ID: '+ids.length+' '+JSON.stringify(ids));
+ const now=new Date(),todayIndex=(now.getDay()+6)%7,weekMs=7*24*60*60*1000;
+ let eligible=0;
+ lessons.forEach((lesson,i)=>{
+  const valid=!!lesson.id&&Number.isInteger(Number(lesson.day))&&/^([01]\\d|2[0-3]):[0-5]\\d$/.test(lesson.start||'');
+  if(valid)eligible++;
+  let when='некорректный урок';
+  if(valid){
+   const [hh,mm]=lesson.start.split(':').map(Number);
+   const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(Number(lesson.day)-todayIndex+7)%7,hh,mm-5,0,0);
+   if(at<=now)at.setTime(at.getTime()+weekMs);
+   when=at.toLocaleString('ru-RU');
+  }
+  lines.push((i+1)+'. '+(lesson.title||'Без названия')+' · день '+lesson.day+' · '+(lesson.start||'нет времени')+' · '+(valid?'OK':'НЕ ПРОШЁЛ ПРОВЕРКУ')+' · '+when);
+ });
+ lines.push('Подходящих уроков: '+eligible);
+ if(typeof bridge.scheduledNotifications==='function'){
   try{
    const pending=bridge.scheduledNotifications();
-   lines.push('Ожидают отправки: '+(Array.isArray(pending)?pending.length:'ответ не является массивом'));
+   lines.push('Очередь Android: '+(Array.isArray(pending)?pending.length:'формат ответа: '+typeof pending));
    lines.push(JSON.stringify(pending,null,2));
   }catch(e){lines.push('Ошибка чтения очереди: '+String(e))}
- }
- out.textContent=lines.join('\\n');
+ }else lines.push('Очередь Android: API недоступен');
+ out.textContent=lines.join('\n');
 }
 function lessonNotificationId(key){let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}return 1000000000+(h>>>0)%1000000000}
 async function syncLessonNotifications(){
