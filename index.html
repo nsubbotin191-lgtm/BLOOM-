@@ -187,9 +187,9 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
  .hero .hero-subject{transform:translateX(-15px)!important}
  .hero .eyebrow,.hero #nextmeta{transform:translateX(-15px)}
 }
-/* Empty-day hero: subtle left-side glass ornament */
-.hero-empty:before{content:"";position:absolute;z-index:0;left:22px;top:50%;width:54px;height:54px;transform:translateY(-50%);border-radius:50%;border:1px solid #a9a0ff55;background:radial-gradient(circle at 35% 30%,#8bcaff30, #9b65ff12 58%,transparent 72%);box-shadow:0 0 24px #8e67ff20,inset 0 0 18px #9b83ff18;pointer-events:none}
-.hero-empty:after{content:"";position:absolute;z-index:0;left:45px;top:50%;width:8px;height:8px;transform:translateY(-50%);border-radius:50%;background:#a9c8ff;box-shadow:0 0 12px #9b7aff,0 0 24px #7c9dff88;pointer-events:none}
+/* Empty-day hero: slim accent bar, safely separated from text */
+.hero-empty:before{content:"";position:absolute;z-index:1;left:65px;top:28%;width:7px;height:86px;border-radius:8px;background:linear-gradient(180deg,#7bbcff 0%,#a56cff 100%);box-shadow:0 0 16px #9b76ff66;pointer-events:none}
+.hero-empty:after{content:none!important}
 .hero-empty .hero-content{z-index:1}
 /* Empty-day hero: align every line to one clean left edge */
 .hero-empty .subject-accent{display:none!important}
