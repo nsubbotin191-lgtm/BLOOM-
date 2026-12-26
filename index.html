@@ -629,6 +629,7 @@ body[data-background="newyear"] .schedule-day-row.selected{
 <div class="card settings-tool"><div class="settings-tool-icon">♧</div><div><b>Уведомления</b><small>Напоминания об уроках</small></div><button class="toggle" id="notificationToggle" onclick="toggleNotifications()" aria-label="Переключить уведомления"></button></div>
 <button class="card settings-tool settings-tool-button" onclick="sendTestNotification()"><div class="settings-tool-icon">♢</div><div><b>Тестовое уведомление</b><small>Проверить доставку на телефон</small></div><span class="settings-chevron">›</span></button>
 <button class="card settings-tool settings-tool-button" onclick="checkScheduledNotifications()"><div class="settings-tool-icon">⌕</div><div><b>Диагностика напоминаний</b><small>Проверить, что Android зарегистрировал</small></div><span class="settings-chevron">›</span></button>
+<button class="card settings-tool settings-tool-button" onclick="resyncAndDiagnose()"><div class="settings-tool-icon">↻</div><div><b>Пересинхронизировать уроки</b><small>Повторить регистрацию и показать ошибки</small></div><span class="settings-chevron">›</span></button>
 <pre id="notificationDiagnostics" class="card hint" style="white-space:pre-wrap;overflow-wrap:anywhere;display:none"></pre>
 <button class="card settings-tool settings-tool-button" onclick="page('schedule');setScheduleMode('day')"><div class="settings-tool-icon">◷</div><div><b>Время уроков</b><small>Настрой расписание</small></div><span class="settings-chevron">›</span></button>
 <button class="card settings-tool settings-tool-button" onclick="backup()"><div class="settings-tool-icon">☁</div><div><b>Резервная копия</b><small>Сохранить все данные</small></div><span class="settings-chevron">↓</span></button>
@@ -753,6 +754,7 @@ function checkScheduledNotifications(){
  lines.push('cancelNotification: '+typeof bridge.cancelNotification);
  lines.push('Уроков в расписании: '+lessons.length);
  lines.push('Сохранённых ID: '+ids.length+' '+JSON.stringify(ids));
+ lines.push('Результаты планирования: '+JSON.stringify(data.profile.lessonNotificationDebug||[]));
  const now=new Date(),todayIndex=(now.getDay()+6)%7,weekMs=7*24*60*60*1000;
  let eligible=0;
  lessons.forEach((lesson,i)=>{
@@ -779,27 +781,43 @@ function checkScheduledNotifications(){
 }
 function lessonNotificationId(key){let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}return 1000000000+(h>>>0)%1000000000}
 async function syncLessonNotifications(){
- const bridge=window.FreeApp;if(!bridge||typeof bridge.scheduleNotification!=='function')return;
+ const bridge=window.FreeApp;
+ if(!bridge||typeof bridge.scheduleNotification!=='function')return;
  const profile=data.profile||(data.profile={name:'',accent:'purple'}),old=Array.isArray(profile.lessonNotificationIds)?profile.lessonNotificationIds:[];
- if(!profile.notifications){old.forEach(n=>{try{bridge.cancelNotification(Number(n))}catch(e){}});profile.lessonNotificationIds=[];try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}return}
+ const debug=[];
+ if(!profile.notifications){
+  old.forEach(n=>{try{bridge.cancelNotification(Number(n))}catch(e){debug.push('cancel '+n+': '+String(e))}});
+  profile.lessonNotificationIds=[];profile.lessonNotificationDebug=debug;
+  try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+  return;
+ }
  const now=new Date(),todayIndex=(now.getDay()+6)%7,weekMs=7*24*60*60*1000,nextIds=[];
  for(const lesson of (data.lessons||[])){
-  if(!lesson.id||!Number.isInteger(Number(lesson.day))||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(lesson.start||''))continue;
+  if(!lesson.id||!Number.isInteger(Number(lesson.day))||!/^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/.test(lesson.start||'')){debug.push((lesson.title||'урок')+': пропущен — некорректные id/day/start');continue}
   const [hh,mm]=lesson.start.split(':').map(Number),dayOffset=(Number(lesson.day)-todayIndex+7)%7;
   const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+dayOffset,hh,mm-5,0,0);
   if(at<=now)at.setTime(at.getTime()+weekMs);
+  const delay=Math.max(1000,at.getTime()-now.getTime());
   const notificationId=lessonNotificationId(String(lesson.id)+'|before|5');
   const title=(lesson.title||'Урок')+' — 5 минут до начала урока 🔔';
   const body=lesson.room?'Кабинет '+lesson.room:'Начало в '+lesson.start;
   try{
-   const result=bridge.scheduleNotification(title,body,Math.max(1000,at.getTime()-now.getTime()),{id:notificationId,repeatMs:weekMs,exact:true});
+   const result=bridge.scheduleNotification(title,body,delay,{id:notificationId,repeatMs:weekMs,exact:true});
    if(result&&typeof result.then==='function')await result;
    nextIds.push(notificationId);
-  }catch(e){console.warn('BLYM: не удалось запланировать урок '+(lesson.title||lesson.id),e)}
+   debug.push((lesson.title||lesson.id)+': вызов принят, return='+String(result)+', delayMs='+delay);
+  }catch(e){debug.push((lesson.title||lesson.id)+': ОШИБКА '+String(e&&e.message||e));console.warn('BLYM: не удалось запланировать урок',lesson,e)}
  }
- old.filter(n=>!nextIds.includes(Number(n))).forEach(n=>{try{bridge.cancelNotification(Number(n))}catch(e){}});
+ old.filter(n=>!nextIds.includes(Number(n))).forEach(n=>{try{bridge.cancelNotification(Number(n))}catch(e){debug.push('cancel старого ID '+n+': '+String(e))}});
  profile.lessonNotificationIds=nextIds;
+ profile.lessonNotificationDebug=debug;
  try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+}
+async function resyncAndDiagnose(){
+ const out=document.getElementById('notificationDiagnostics');
+ if(out){out.style.display='block';out.textContent='Повторная синхронизация…'}
+ try{await syncLessonNotifications()}catch(e){if(out)out.textContent='Ошибка синхронизации: '+String(e)}
+ checkScheduledNotifications();
 }
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='blym-backup.json';a.click();URL.revokeObjectURL(u)}
 function restoreBackup(input){let file=input.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v.lessons)||!Array.isArray(v.tasks))throw 0;data=v;data.profile=data.profile||{name:'',accent:'purple'};save();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}};r.readAsText(file)}
