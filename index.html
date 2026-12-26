@@ -628,6 +628,8 @@ body[data-background="newyear"] .schedule-day-row.selected{
 <div class="settings-tools">
 <div class="card settings-tool"><div class="settings-tool-icon">♧</div><div><b>Уведомления</b><small>Напоминания об уроках</small></div><button class="toggle" id="notificationToggle" onclick="toggleNotifications()" aria-label="Переключить уведомления"></button></div>
 <button class="card settings-tool settings-tool-button" onclick="sendTestNotification()"><div class="settings-tool-icon">♢</div><div><b>Тестовое уведомление</b><small>Проверить доставку на телефон</small></div><span class="settings-chevron">›</span></button>
+<button class="card settings-tool settings-tool-button" onclick="checkScheduledNotifications()"><div class="settings-tool-icon">⌕</div><div><b>Диагностика напоминаний</b><small>Проверить, что Android зарегистрировал</small></div><span class="settings-chevron">›</span></button>
+<pre id="notificationDiagnostics" class="card hint" style="white-space:pre-wrap;overflow-wrap:anywhere;display:none"></pre>
 <button class="card settings-tool settings-tool-button" onclick="page('schedule');setScheduleMode('day')"><div class="settings-tool-icon">◷</div><div><b>Время уроков</b><small>Настрой расписание</small></div><span class="settings-chevron">›</span></button>
 <button class="card settings-tool settings-tool-button" onclick="backup()"><div class="settings-tool-icon">☁</div><div><b>Резервная копия</b><small>Сохранить все данные</small></div><span class="settings-chevron">↓</span></button>
 <label class="card settings-tool settings-tool-button settings-import"><div class="settings-tool-icon">↥</div><div><b>Импорт данных</b><small>Восстановить копию</small></div><span class="settings-chevron">›</span><input type="file" accept="application/json" hidden onchange="restoreBackup(this)"></label>
@@ -735,6 +737,26 @@ async function sendTestNotification(){
   if(result&&typeof result.then==='function')await result;
   toast('Тест отправлен. Проверь уведомления через 5 секунд ✨');
  }catch(e){toast('Не удалось запланировать тестовое уведомление')}
+}
+function checkScheduledNotifications(){
+ const out=document.getElementById('notificationDiagnostics');
+ if(!out)return;
+ out.style.display='block';
+ const bridge=window.FreeApp;
+ if(!bridge){out.textContent='FreeApp: мост не найден. Открой BLYM как APK.';return}
+ const lines=[];
+ try{lines.push('Разрешение: '+(typeof bridge.permissionStatus==='function'?bridge.permissionStatus('notifications'):'API недоступен'))}catch(e){lines.push('Ошибка проверки разрешения: '+String(e))}
+ lines.push('Уведомления включены в BLYM: '+!!data.profile.notifications);
+ lines.push('ID, сохранённые BLYM: '+JSON.stringify(data.profile.lessonNotificationIds||[]));
+ if(typeof bridge.scheduledNotifications!=='function'){lines.push('scheduledNotifications(): API недоступен')}
+ else{
+  try{
+   const pending=bridge.scheduledNotifications();
+   lines.push('Ожидают отправки: '+(Array.isArray(pending)?pending.length:'ответ не является массивом'));
+   lines.push(JSON.stringify(pending,null,2));
+  }catch(e){lines.push('Ошибка чтения очереди: '+String(e))}
+ }
+ out.textContent=lines.join('\\n');
 }
 function lessonNotificationId(key){let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}return 1000000000+(h>>>0)%1000000000}
 async function syncLessonNotifications(){
