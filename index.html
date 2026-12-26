@@ -627,6 +627,7 @@ body[data-background="newyear"] .schedule-day-row.selected{
 <div class="settings-section-caption">ВОЗМОЖНОСТИ</div>
 <div class="settings-tools">
 <div class="card settings-tool"><div class="settings-tool-icon">♧</div><div><b>Уведомления</b><small>Напоминания об уроках</small></div><button class="toggle" id="notificationToggle" onclick="toggleNotifications()" aria-label="Переключить уведомления"></button></div>
+<button class="card settings-tool settings-tool-button" onclick="sendTestNotification()"><div class="settings-tool-icon">♢</div><div><b>Тестовое уведомление</b><small>Проверить доставку на телефон</small></div><span class="settings-chevron">›</span></button>
 <button class="card settings-tool settings-tool-button" onclick="page('schedule');setScheduleMode('day')"><div class="settings-tool-icon">◷</div><div><b>Время уроков</b><small>Настрой расписание</small></div><span class="settings-chevron">›</span></button>
 <button class="card settings-tool settings-tool-button" onclick="backup()"><div class="settings-tool-icon">☁</div><div><b>Резервная копия</b><small>Сохранить все данные</small></div><span class="settings-chevron">↓</span></button>
 <label class="card settings-tool settings-tool-button settings-import"><div class="settings-tool-icon">↥</div><div><b>Импорт данных</b><small>Восстановить копию</small></div><span class="settings-chevron">›</span><input type="file" accept="application/json" hidden onchange="restoreBackup(this)"></label>
@@ -721,6 +722,19 @@ async function enableNotifications(){
   if(!granted){toast('Разреши уведомления в настройках Android');return}
   data.profile.notifications=true;save();toast('Напоминания об уроках включены ✨');
  }catch(e){toast('Не удалось включить уведомления')}
+}
+async function sendTestNotification(){
+ const bridge=window.FreeApp;
+ if(!bridge||typeof bridge.scheduleNotification!=='function'){toast('Функция уведомлений недоступна в этой сборке');return}
+ try{
+  let granted=bridge.permissionStatus?bridge.permissionStatus('notifications')==='granted':false;
+  if(!granted&&bridge.requestPermission)granted=await bridge.requestPermission('notifications');
+  if(!granted){toast('Разреши уведомления BLYM в Android');return}
+  const id=lessonNotificationId('blym-test-'+Date.now());
+  const result=bridge.scheduleNotification('Тестовое уведомление 🔔','Отлично! Уведомления BLYM работают.',5000,{id,exact:true});
+  if(result&&typeof result.then==='function')await result;
+  toast('Тест отправлен. Проверь уведомления через 5 секунд ✨');
+ }catch(e){toast('Не удалось запланировать тестовое уведомление')}
 }
 function lessonNotificationId(key){let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}return 1000000000+(h>>>0)%1000000000}
 function syncLessonNotifications(){
