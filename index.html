@@ -384,6 +384,12 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
 .day-card-times{padding-top:12px!important;gap:10px!important}
 .day-card-times span{font-size:8px!important;letter-spacing:1px!important}
 .day-card-times b{font-size:20px!important}
+
+/* Remove the legacy vertical accent from the day overview card */
+.hero.hero-day-card:before,.hero.hero-day-card:after{content:none!important;display:none!important}
+.hero.hero-day-card .subject-accent,.hero.hero-day-card .day-card-status:before{display:none!important;visibility:hidden!important}
+.hero.hero-day-card .day-card-clock{position:relative;z-index:2}
+.hero.hero-day-card .day-card-status{position:relative;z-index:2;clear:both}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
