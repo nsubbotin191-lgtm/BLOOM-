@@ -628,6 +628,7 @@ body[data-background="newyear"] .schedule-day-row.selected{
 <div class="settings-tools">
 <div class="card settings-tool"><div class="settings-tool-icon">♧</div><div><b>Уведомления</b><small>Напоминания об уроках</small></div><button class="toggle" id="notificationToggle" onclick="toggleNotifications()" aria-label="Переключить уведомления"></button></div>
 <button class="card settings-tool settings-tool-button" onclick="sendTestNotification()"><div class="settings-tool-icon">♢</div><div><b>Тестовое уведомление</b><small>Проверить доставку на телефон</small></div><span class="settings-chevron">›</span></button>
+<button class="card settings-tool settings-tool-button" onclick="sendClosedAppTestNotification()"><div class="settings-tool-icon">◷</div><div><b>Тест при закрытом приложении</b><small>Проверить автономную доставку через 2 минуты</small></div><span class="settings-chevron">›</span></button>
 <button class="card settings-tool settings-tool-button" onclick="checkScheduledNotifications()"><div class="settings-tool-icon">⌕</div><div><b>Диагностика напоминаний</b><small>Проверить, что Android зарегистрировал</small></div><span class="settings-chevron">›</span></button>
 <button class="card settings-tool settings-tool-button" onclick="resyncAndDiagnose()"><div class="settings-tool-icon">↻</div><div><b>Пересинхронизировать уроки</b><small>Повторить регистрацию и показать ошибки</small></div><span class="settings-chevron">›</span></button>
 <pre id="notificationDiagnostics" class="card hint" style="white-space:pre-wrap;overflow-wrap:anywhere;display:none"></pre>
@@ -738,6 +739,21 @@ async function sendTestNotification(){
   if(result&&typeof result.then==='function')await result;
   toast('Тест отправлен. Проверь уведомления через 5 секунд ✨');
  }catch(e){toast('Не удалось запланировать тестовое уведомление')}
+}
+async function sendClosedAppTestNotification(){
+ const bridge=window.FreeApp;
+ if(!bridge||typeof bridge.scheduleNotification!=='function'){toast('Функция уведомлений недоступна');return}
+ try{
+  let granted=bridge.permissionStatus?bridge.permissionStatus('notifications')==='granted':false;
+  if(!granted&&bridge.requestPermission)granted=await bridge.requestPermission('notifications');
+  if(!granted){toast('Разреши уведомления BLYM в Android');return}
+  const id=lessonNotificationId('blym-closed-test-'+Date.now());
+  const result=bridge.scheduleNotification('BLYM — проверка фоновой доставки 🔔','Если ты видишь это уведомление, оно пришло при закрытом приложении.',120000,{id,exact:true});
+  if(result&&typeof result.then==='function')await result;
+  data.profile.closedAppTestNotificationId=id;
+  try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+  toast('Тест назначен на 2 минуты. Теперь полностью закрой BLYM и не открывай его.');
+ }catch(e){toast('Ошибка тестового планирования: '+String(e&&e.message||e))}
 }
 function checkScheduledNotifications(){
  const out=document.getElementById('notificationDiagnostics');
