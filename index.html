@@ -239,6 +239,22 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
 .hero-action-time{flex:0 0 auto}
 .hero-coffee{flex:0 0 64px;width:64px;height:64px;margin-right:2px}
 @media(max-width:480px){.hero-bottom{gap:8px}.hero-action{max-width:calc(100% - 60px);padding:9px 11px;font-size:11px;gap:7px}.hero-action-icon{font-size:19px}.hero-coffee{flex-basis:52px;width:52px;height:52px;margin-right:0}}
+
+/* Final mobile containment for the home hero */
+.hero.hero-prototype{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.hero.hero-prototype .hero-content{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important}
+.hero.hero-prototype .hero-bottom{display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.hero.hero-prototype .hero-action{display:inline-flex!important;flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:calc(100% - 58px)!important;white-space:normal!important;overflow-wrap:anywhere!important;box-sizing:border-box!important;padding:9px 10px!important;font-size:12px!important;gap:7px!important}
+.hero.hero-prototype .hero-action span{min-width:0}
+.hero.hero-prototype .hero-action-time{white-space:normal!important}
+.hero.hero-prototype .hero-coffee{display:block!important;flex:0 0 48px!important;width:48px!important;height:48px!important;max-width:48px!important;margin:0!important}
+@media(max-width:480px){
+ .hero.hero-prototype{aspect-ratio:auto!important;min-height:265px!important}
+ .hero.hero-prototype .hero-content{padding:23px 18px 18px!important}
+ .hero.hero-prototype .hero-bottom{margin-top:auto!important;padding-top:14px!important}
+ .hero.hero-prototype .hero-action{max-width:calc(100% - 56px)!important;font-size:11px!important}
+ .hero.hero-prototype .hero-coffee{flex-basis:44px!important;width:44px!important;height:44px!important}
+}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
