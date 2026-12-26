@@ -391,9 +391,10 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
 .hero.hero-day-card .day-card-clock{position:relative;z-index:2}
 .hero.hero-day-card .day-card-status{position:relative;z-index:2;clear:both}
 
-/* Clean BLYM wordmark: remove both vertical separators */
-.top:before,.top:after{display:none!important;content:none!important}
-.brand>div:not(.brand-script){border-left:0!important;padding-left:14px!important}
+/* Clean BLYM wordmark: remove all decorative vertical separators */
+.top:before,.top:after,.brand:before,.brand:after,.brand-script:before,.brand-script:after{display:none!important;content:none!important;border:0!important}
+.brand,.brand-script{border:0!important;outline:0!important;box-shadow:none}
+.brand>div:not(.brand-script){border:0!important;padding-left:14px!important}
 .brand{gap:0!important}
 </style></head>
 <body><main class="app">
