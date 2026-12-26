@@ -369,6 +369,21 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
 .day-card-times b{font-size:20px}
 .home-timeline-row{grid-template-columns:94px 5px minmax(0,1fr) auto}
 }
+
+/* Compact day card: no circular score, keep all accents clipped inside */
+.hero.hero-day-card{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;contain:paint!important}
+.hero.hero-day-card .hero-content{height:auto!important;min-height:0!important;padding:17px 19px 15px!important}
+.hero.hero-day-card .subject-accent{display:none!important}
+.day-card-clock{font-size:clamp(44px,11vw,58px)!important;line-height:1.04!important}
+.day-card-status{display:block!important;margin-top:12px!important;padding:12px 0!important;min-height:0!important}
+.day-card-status-copy{width:100%!important}
+.day-card-status .eyebrow{font-size:9px!important;letter-spacing:1.7px!important}
+.day-card-status h2{font-size:clamp(22px,5.6vw,27px)!important;margin:6px 0 5px!important}
+.day-card-status p{font-size:12px!important;line-height:1.4!important;max-width:100%!important}
+.day-progress{display:none!important}
+.day-card-times{padding-top:12px!important;gap:10px!important}
+.day-card-times span{font-size:8px!important;letter-spacing:1px!important}
+.day-card-times b{font-size:20px!important}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
@@ -382,9 +397,7 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
 <div class="day-card-clock"><span id="dayCardClock">13:11</span><small id="dayCardSeconds">00</small></div>
 <div class="day-card-status">
 <div class="day-card-status-copy"><div class="eyebrow">ТВОЙ ШКОЛЬНЫЙ ДЕНЬ</div><h2 id="dayCardTitle">На сегодня всё!</h2><p id="dayCardSubtitle">Уроки на сегодня закончились. Можно отдохнуть!</p></div>
-<div class="day-progress"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" class="progress-track"/><circle cx="60" cy="60" r="48" class="progress-value" id="dayProgressRing"/></svg><div class="day-progress-label"><b id="dayProgressPercent">100%</b><span id="dayProgressCaption">день завершён</span></div></div>
-</div>
-<div class="day-card-times"><div><span>ПЕРВЫЙ УРОК</span><b id="dayFirstLesson">—</b></div><div><span>КОНЕЦ УРОКОВ</span><b id="dayLastLesson">—</b></div></div>
+</div><div class="day-card-times"><div><span>ПЕРВЫЙ УРОК</span><b id="dayFirstLesson">—</b></div><div><span>КОНЕЦ УРОКОВ</span><b id="dayLastLesson">—</b></div></div>
 </div></div>
 <div class="head"><strong>Сегодня по плану</strong><button class="link" onclick="page('schedule')">Всё расписание →</button></div>
 <div class="home-overview"><div id="today"></div><div id="homeTasks"></div></div>
@@ -427,7 +440,7 @@ document.getElementById('dayCardSeconds').textContent=String(now.getSeconds()).p
 let first=list[0],last=list[list.length-1],finished=list.length&&clock>=last.end,percent=100,caption='день завершён',headline='На сегодня всё!',subline='Уроки на сегодня закончились. Можно отдохнуть!';
 if(list.length&&!finished){let firstM=+first.start.slice(0,2)*60 + +first.start.slice(3),nowM=now.getHours()*60+now.getMinutes(),lastM=+last.end.slice(0,2)*60 + +last.end.slice(3);if(nowM<firstM){let mins=firstM-nowM;percent=Math.max(0,Math.min(100,Math.round((1-mins/Math.max(1,lastM-nowM))*100)));caption='до первого урока';headline='Скоро начнём';subline='Первый урок начнётся в '+first.start;}else{let mins=Math.max(0,lastM-nowM);percent=Math.max(0,Math.min(100,Math.round((1-mins/Math.max(1,lastM-firstM))*100)));caption='школьный день';headline=current?'Сейчас урок':'Между уроками';subline=current?'Сейчас идёт '+current.title+'. До конца в '+current.end+'.':'Следующий урок в '+(next?next.start:'—')+'.';}}
 if(!list.length){headline='Пока нет расписания';subline='Добавь уроки на неделю — и здесь появится план дня.';caption='нет данных';percent=0;}
-document.getElementById('dayCardTitle').textContent=headline;document.getElementById('dayCardSubtitle').textContent=subline;document.getElementById('dayProgressPercent').textContent=percent+'%';document.getElementById('dayProgressCaption').textContent=caption;document.getElementById('dayProgressRing').style.strokeDashoffset=String(301.6-(301.6*percent/100));document.getElementById('dayFirstLesson').textContent=first?first.start:'—';document.getElementById('dayLastLesson').textContent=last?last.end:'—';
+document.getElementById('dayCardTitle').textContent=headline;document.getElementById('dayCardSubtitle').textContent=subline;document.getElementById('dayFirstLesson').textContent=first?first.start:'—';document.getElementById('dayLastLesson').textContent=last?last.end:'—';
 document.getElementById('next').textContent=featured?featured.title:'На сегодня всё!';document.querySelector('.hero').classList.toggle('hero-empty',!featured);document.getElementById('nextmeta').textContent=featured?featured.start+' — '+featured.end+(featured.room?' · Каб. '+featured.room:''):'Уроки на сегодня закончились. Можно отдохнуть!';document.getElementById('timerlabel').textContent=current?'ДО КОНЦА УРОКА':next?'ДО НАЧАЛА УРОКА':'BLYM · ТВОЙ ДЕНЬ';document.getElementById('timer').textContent=current?until(current.end):next?until(next.start):'';let state=document.getElementById('heroState');state.textContent=current?'Сейчас идёт урок':next?'Скоро начнётся':'Время отдохнуть';state.classList.toggle('live',!!current);
 document.getElementById('today').innerHTML=list.length?'<div class="home-timeline">'+list.map(x=>'<div class="home-timeline-row '+(x.id===(current||next||{}).id?'is-current':'')+'"><div class="home-time">'+esc(x.start)+' – '+esc(x.end)+'</div><div class="home-timeline-dot"></div><div class="home-timeline-info"><b>'+esc(x.title)+'</b><span>'+(x.room?'Каб. '+esc(x.room):'')+(x.teacher?(x.room?' · ':'')+esc(x.teacher):'')+'</span></div>'+(x.id===(current||next||{}).id?'<span class="now-pill">'+(current?'Сейчас':'Далее')+'</span>':'')+'</div>').join('')+'</div>':'<div class="empty"><b>Пока пусто</b>Добавь расписание на неделю.</div>';
 let tasks=[...data.tasks].sort((a,b)=>(a.done===b.done?String(a.due||'').localeCompare(String(b.due||'')):a.done?1:-1)),active=tasks.filter(x=>!x.done),shown=active.slice(0,3);document.getElementById('homeTaskCount').textContent=active.length+' осталось';document.getElementById('homeTasks').innerHTML='<div class="home-task-heading"><div><b>Домашние задания</b><span>'+active.length+' активных</span></div><button type="button" onclick="page(\'homework\')">Все задания →</button></div>'+(shown.length?'<div class="home-task-list">'+shown.map(x=>'<div class="home-task-card '+(x.done?'completed':'')+'"><button class="check" onclick="toggleTask(\''+x.id+'\')"></button><span class="home-task-stripe"></span><div class="taskbody"><div class="task-subject">'+esc(x.subject||'Задание')+'</div><div class="tasktitle">'+esc(x.title||'Без названия')+'</div><div class="taskmeta">'+(x.due?'До '+new Date(x.due+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'Без срока')+'</div></div></div>').join('')+'</div>':'<div class="empty"><b>Домашних заданий пока нет 🌱</b>Нажми + у нужного урока, чтобы добавить задание.</div>')+(active.length>3?'<button class="home-more-tasks" onclick="page(\'homework\')">Показать ещё '+(active.length-3)+'</button>':'');
