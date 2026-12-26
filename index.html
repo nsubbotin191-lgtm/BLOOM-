@@ -476,6 +476,24 @@ body[data-background="newyear"] .hero{border:1.5px solid rgba(255,191,121,.92)!i
 body[data-background="newyear"] .link,body[data-background="newyear"] .eyebrow{color:#ffd08c!important}
 body[data-background="newyear"] .bottom{background:rgba(17,10,17,.94)!important;border-top:1px solid rgba(255,184,117,.34)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 body[data-background="newyear"] .nav button.active{color:#ffd18b!important}
+
+/* BLYM navigation glass refinement */
+body[data-background="newyear"] .bottom{
+  background:linear-gradient(180deg,rgba(35,19,29,.72),rgba(17,10,19,.78))!important;
+  border-top:1px solid rgba(255,190,126,.38)!important;
+  box-shadow:0 -10px 32px rgba(0,0,0,.24),0 -1px 18px rgba(255,174,103,.08);
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+body[data-background="newyear"] .nav button{color:#c6b5c1}
+body[data-background="newyear"] .nav button.active{
+  color:#ffe0a6!important;
+  background:linear-gradient(145deg,rgba(132,75,92,.40),rgba(76,38,70,.34))!important;
+  border:1px solid rgba(255,194,133,.48);
+  box-shadow:inset 0 1px 10px rgba(255,220,180,.08),0 0 18px rgba(255,174,103,.13)!important;
+  text-shadow:0 0 12px rgba(255,195,120,.35)!important;
+}
+
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
