@@ -232,6 +232,13 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
 .nav button span:first-child{font-size:25px}
 .nav button.active{color:#d4a5ff;background:radial-gradient(ellipse at 50% 30%,#7941b966,#47206b33 72%,transparent);box-shadow:0 0 22px #a24cff20}
 @media(max-width:480px){.hero{aspect-ratio:1.78;min-height:245px;border-radius:29px}.hero-content{padding:23px 20px 20px}.hero .hero-subject{gap:12px}.hero h2{font-size:28px}.hero .subject-accent{height:100px}.hero p{font-size:13px;max-width:82%}.hero-coffee{width:68px;height:68px}.hero-action{font-size:12px;padding:9px 13px;gap:8px}.home-overview{gap:9px}.home-overview .empty{min-height:185px;padding:17px 14px;border-radius:22px}.home-overview .empty:before{margin-bottom:18px}.home-overview .empty b{font-size:14px}.quick-actions{gap:7px}.quick-action{min-height:100px;border-radius:20px;font-size:10px}.quick-icon{font-size:25px}.nav button{min-height:64px}}
+
+/* Keep hero footer elements inside the card on narrow screens */
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-width:0}
+.hero-action{flex:1 1 auto;min-width:0;max-width:calc(100% - 76px);white-space:normal;overflow-wrap:anywhere}
+.hero-action-time{flex:0 0 auto}
+.hero-coffee{flex:0 0 64px;width:64px;height:64px;margin-right:2px}
+@media(max-width:480px){.hero-bottom{gap:8px}.hero-action{max-width:calc(100% - 60px);padding:9px 11px;font-size:11px;gap:7px}.hero-action-icon{font-size:19px}.hero-coffee{flex-basis:52px;width:52px;height:52px;margin-right:0}}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
