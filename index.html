@@ -396,6 +396,34 @@ body{background:radial-gradient(ellipse at 82% 18%,#5625a52b,transparent 34%),ra
 .brand,.brand-script{border:0!important;outline:0!important;box-shadow:none}
 .brand>div:not(.brand-script){border:0!important;padding-left:14px!important}
 .brand{gap:0!important}
+
+/* BLYM ambient background: soft violet/indigo light and fine flowing arcs */
+body{
+ background:
+  radial-gradient(ellipse 75% 38% at 100% 8%,rgba(112,48,190,.22),transparent 72%),
+  radial-gradient(ellipse 68% 42% at -8% 52%,rgba(30,75,175,.15),transparent 72%),
+  radial-gradient(ellipse 75% 40% at 100% 88%,rgba(111,42,180,.17),transparent 70%),
+  linear-gradient(160deg,#090713 0%,#0b0818 48%,#080713 100%)!important;
+ background-attachment:fixed!important;
+}
+body:before,body:after{
+ content:"";position:fixed;pointer-events:none;z-index:0;border-radius:50%;
+}
+body:before{
+ width:112vw;height:72vw;min-height:440px;right:-58vw;top:-19vw;
+ border:1px solid rgba(151,91,255,.22);
+ box-shadow:0 0 0 22px rgba(151,91,255,.025),0 0 0 58px rgba(151,91,255,.018),0 0 90px rgba(126,65,230,.12);
+ transform:rotate(-25deg);
+ background:radial-gradient(ellipse at 30% 70%,rgba(101,48,177,.13),transparent 64%);
+}
+body:after{
+ width:105vw;height:78vw;min-height:420px;left:-63vw;bottom:-27vw;
+ border:1px solid rgba(77,139,255,.17);
+ box-shadow:0 0 0 28px rgba(77,139,255,.022),0 0 0 66px rgba(77,139,255,.015),0 0 100px rgba(67,82,210,.10);
+ transform:rotate(22deg);
+ background:radial-gradient(ellipse at 65% 20%,rgba(39,81,178,.12),transparent 65%);
+}
+.app{position:relative;z-index:1}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
