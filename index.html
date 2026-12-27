@@ -1090,7 +1090,7 @@ async function blymOwnerUnlock(){
  if(!existing){
   const first=prompt('Создай PIN-код владельца (не менее 4 цифр):');
   if(first===null)return;
-  if(!/^\\d{4,12}$/.test(first)){toast('PIN должен содержать от 4 до 12 цифр');return}
+  if(!/^\d{4,12}$/.test(first)){toast('PIN должен содержать от 4 до 12 цифр');return}
   const again=prompt('Повтори PIN-код:');
   if(again!==first){toast('PIN-коды не совпали');return}
   localStorage.setItem(BLYM_OWNER_HASH_KEY,await blymPinHash(first));
