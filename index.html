@@ -638,6 +638,9 @@ body.owner-unlocked .owner-only{display:flex!important}
 .quick-add-choice>span:first-child{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft,#382650);color:var(--accent,#c59aff);font-size:21px}
 .quick-add-choice b,.quick-add-choice small{display:block}.quick-add-choice b{font-size:12px}.quick-add-choice small{font-size:9px;color:var(--muted);margin-top:3px}
 @media(max-width:390px){.global-add{right:15px;bottom:calc(88px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:18px}}
+
+.quick-add-choice>.quick-add-icon{width:48px!important;height:48px!important;flex:0 0 48px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:color-mix(in srgb,var(--accent,#b47aff) 17%,#25182f)!important;color:var(--accent,#d8b5ff)!important}
+.quick-add-icon svg{width:34px;height:34px;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym" id="ownerUnlockTrigger" title="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
@@ -725,8 +728,8 @@ body.owner-unlocked .owner-only{display:flex!important}
  <div class="quick-add-sheet">
   <div class="quick-add-title">Что добавим?</div>
   <div class="quick-add-actions">
-   <button class="quick-add-choice" type="button" onclick="toggleQuickAdd(false);openModal('lessonModal')"><span>▦</span><span><b>Новый урок</b><small>Добавить в расписание</small></span></button>
-   <button class="quick-add-choice" type="button" onclick="toggleQuickAdd(false);openModal('taskModal')"><span>✓</span><span><b>Домашнее задание</b><small>Записать новое задание</small></span></button>
+   <button class="quick-add-choice" type="button" onclick="toggleQuickAdd(false);openModal('lessonModal')"><span class="quick-add-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="7" width="30" height="35" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17 7V4m14 3V4M9 17h30M16 23h6m5 0h5M16 30h6m5 0h5M16 37h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15 12h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".65"/></svg></span><span><b>Новый урок</b><small>Добавить в расписание</small></span></button>
+   <button class="quick-add-choice" type="button" onclick="toggleQuickAdd(false);openModal('taskModal')"><span class="quick-add-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 7h20l7 7v27H11a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 7v9h8M15 23h14M15 29h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m25 35 10-10 5 5-10 10-7 2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m35 25 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b>Домашнее задание</b><small>Записать новое задание</small></span></button>
   </div>
  </div>
 </div>
