@@ -692,7 +692,7 @@ body.owner-unlocked .owner-only{display:flex!important}
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym" id="ownerUnlockTrigger" title="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
 <section class="page active" id="home">
-<h1 class="hello" id="greet">Привет! 👋</h1><p class="sub">Пусть сегодня всё получится.</p>
+<h1 class="hello" id="greet">Привет! 👋</h1><p class="sub" id="dailyMotivation">Пусть сегодня всё получится.</p>
 <div class="hero hero-prototype hero-day-card">
 <svg class="hero-art" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101c59"/><stop offset=".52" stop-color="#171344"/><stop offset="1" stop-color="#35105d"/></linearGradient><radialGradient id="heroGlow" cx="92%" cy="8%" r="75%"><stop stop-color="#b34cff" stop-opacity=".8"/><stop offset="1" stop-color="#6b42ff" stop-opacity="0"/></radialGradient><linearGradient id="heroWave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a56aff" stop-opacity=".02"/><stop offset=".55" stop-color="#a95aff" stop-opacity=".7"/><stop offset="1" stop-color="#6b8dff" stop-opacity=".18"/></linearGradient></defs><rect width="900" height="520" rx="38" fill="url(#heroBg)"/><rect width="900" height="520" rx="38" fill="url(#heroGlow)"/><path d="M430 520C610 470 690 430 755 320S850 150 900 132V520Z" fill="url(#heroWave)"/></svg>
 <div class="hero-content">
@@ -801,11 +801,82 @@ function read(){try{return JSON.parse(localStorage.getItem(KEY))||{lessons:[],ta
 function toggleQuickAdd(open){const el=document.getElementById('quickAddBackdrop');if(el)el.classList.toggle('open',!!open)}
 function page(n){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===n));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));if(n==='schedule')renderSchedule();if(n==='homework')renderTasks();scrollTo(0,0)}function openModal(id){if(id==='lessonModal')prepareLessonForm();if(id==='bulkModal')openBulk();if(id==='taskModal')prepareTaskForm();document.getElementById(id).classList.add('open')}function closeModal(id){document.getElementById(id).classList.remove('open')}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
 function lessonCard(x,withDelete=false){let attached=data.tasks.filter(t=>t.lessonId===x.id);return '<div class="card lesson-card-wrap"><div class="lesson"><div class="ltime">'+esc(x.start)+'</div><div class="bar"></div><div class="linfo"><div class="lname">'+esc(x.title)+'</div><div class="lmeta">'+esc(x.teacher||'Урок')+' · до '+esc(x.end)+'</div></div>'+(x.room?'<span class="room">'+esc(x.room)+'</span>':'')+'<button class="lesson-home-add" aria-label="Добавить домашнее задание" title="Добавить домашнее задание" onclick="openTaskForLesson(\''+x.id+'\')">＋</button>'+(withDelete?'<button class="del" onclick="removeLesson(\''+x.id+'\')">×</button>':'')+'</div>'+(attached.length?'<div class="lesson-homework">'+attached.map(t=>'<div class="lesson-task '+(t.done?'completed':'')+'"><button class="check '+(t.done?'done':'')+'" onclick="toggleTask(\''+t.id+'\')">'+(t.done?'✓':'')+'</button><div class="taskbody"><div class="tasktitle">'+esc(t.title)+'</div><div class="taskmeta">'+(t.due?'До '+new Date(t.due+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'Домашнее задание')+(t.note?' · '+esc(t.note):'')+'</div></div><button class="del" aria-label="Удалить задание" onclick="removeTask(\''+t.id+'\')">×</button></div>').join('')+'</div>':'')+'</div>'}
+const BLYM_DAILY_MOTIVATIONS=[
+'Даже маленький шаг приближает тебя к большой цели.',
+'Ты справишься. Не обязательно делать всё идеально.',
+'Сегодня — хороший день, чтобы попробовать ещё раз.',
+'Не сравнивай свой путь с чужим. Иди в своём темпе.',
+'Большие результаты начинаются с маленьких действий.',
+'Ошибки — это часть обучения. Продолжай!',
+'Ты можешь больше, чем думаешь.',
+'Не бойся начинать с нуля — бойся не попробовать.',
+'Каждый урок — ещё один шаг к твоей мечте.',
+'Сделай сегодня что-нибудь, за что завтра скажешь себе спасибо.',
+'Твой темп — правильный, если ты продолжаешь двигаться.',
+'Даже сложный день когда-нибудь заканчивается.',
+'Сосредоточься на следующем шаге, а не на всей лестнице.',
+'У тебя не обязано получаться сразу.',
+'Пять минут усилий лучше, чем вечное откладывание.',
+'Ты уже молодец, что стараешься.',
+'Не сдавайся из-за одного неудачного дня.',
+'Маленький прогресс — тоже прогресс.',
+'Дай себе время. Хорошие вещи не всегда получаются быстро.',
+'Сегодня можно стать чуть увереннее, чем вчера.',
+'Не нужно знать весь путь — достаточно сделать первый шаг.',
+'Твои старания имеют значение, даже если результат пока не виден.',
+'Отдых — тоже часть большого дела.',
+'Не бойся задавать вопросы. Так начинается понимание.',
+'Сложное становится проще, когда разбиваешь его на шаги.',
+'Ты учишься — а значит, растёшь.',
+'Пусть любопытство будет сильнее страха ошибиться.',
+'Не откладывай маленькую победу на завтра.',
+'У каждого большого достижения есть обычный первый день.',
+'Сегодня выбери прогресс, а не совершенство.',
+'Ты не обязан быть лучшим. Стань лучше для себя.',
+'Если устал — передохни, но не обесценивай свой путь.',
+'Верь в себя хотя бы настолько, чтобы попробовать.',
+'Один выполненный пункт — уже повод собой гордиться.',
+'Твои мечты заслуживают твоих маленьких шагов.',
+'Неудача — не конец, а подсказка, что можно изменить.',
+'Смелость — это пробовать, даже когда волнуешься.',
+'Сделай паузу, вдохни и продолжай.',
+'У тебя получится больше, если начнёшь с одного дела.',
+'Каждый день даёт шанс начать немного по-новому.',
+'Не позволяй одному промаху перечеркнуть все успехи.',
+'Ты способен разобраться в том, что сегодня кажется сложным.',
+'План не должен быть идеальным — он должен помогать.',
+'Хвали себя не только за результат, но и за старание.',
+'Сохраняй любопытство — оно открывает новые двери.',
+'Пусть сегодня победит твоё желание двигаться вперёд.',
+'Не торопись. Главное — не останавливаться.',
+'Даже тихая работа над собой приносит результат.',
+'Ты заслуживаешь добрых слов — начни с себя.',
+'Сначала попробуй. Удивишься, сколько можешь.',
+'Каждая прочитанная страница приближает к знаниям.',
+'Сегодняшние усилия — завтрашняя уверенность.',
+'Не нужно успеть всё. Начни с самого важного.',
+'Будь терпелив к себе: ты ещё многому учишься.',
+'Твоя настойчивость сильнее одной трудности.',
+'Отмечай маленькие победы — из них складывается большой путь.',
+'Сделай этот день своим, пусть даже одним небольшим шагом.',
+'Ты растёшь каждый раз, когда не сдаёшься.',
+'Пусть любопытство ведёт тебя дальше.',
+'Начни с того, что можешь сделать прямо сейчас.',
+'У тебя есть всё, чтобы сделать следующий шаг.'
+];
+function updateDailyMotivation(now=new Date()){
+ const el=document.getElementById('dailyMotivation');
+ if(!el)return;
+ const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ const index=((day%BLYM_DAILY_MOTIVATIONS.length)+BLYM_DAILY_MOTIVATIONS.length)%BLYM_DAILY_MOTIVATIONS.length;
+ el.textContent=BLYM_DAILY_MOTIVATIONS[index];
+}
 function renderHome(){
 let now=new Date(),clock=now.toTimeString().slice(0,5),list=data.lessons.filter(x=>x.day===today).sort((a,b)=>a.start.localeCompare(b.start)),current=list.find(x=>x.start<=clock&&clock<x.end),next=list.find(x=>x.start>clock),featured=current||next;
 document.getElementById('date').textContent=now.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'});
 let hour=now.getHours()+now.getMinutes()/60,greeting=hour>=6&&hour<10.5?'Доброе утро':hour>=10.5&&hour<15?'Добрый день':hour>=15&&hour<22?'Добрый вечер':'Доброй ночи';
 document.getElementById('greet').textContent=greeting+(data.profile.name?', '+esc(data.profile.name):'')+'! 👋';
+updateDailyMotivation(now);
 document.getElementById('dayCardDate').textContent=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
 document.getElementById('dayCardClock').textContent=now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',hour12:false});
 document.getElementById('dayCardSeconds').textContent=String(now.getSeconds()).padStart(2,'0');
