@@ -613,9 +613,21 @@ body[data-background="aurora"] .link,body[data-background="aurora"] .eyebrow{col
 body[data-background="ocean"] .link,body[data-background="ocean"] .eyebrow{color:#8cecff}
 
 .usage-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.usage-stats>div{padding:13px 8px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px;background:rgba(255,255,255,.045);text-align:center}.usage-stats strong{display:block;font-size:23px;line-height:1.2;color:var(--accent,#d6b3ff)}.usage-stats small{display:block;margin-top:5px;font-size:10px;color:var(--muted,#aaa)}
+
+/* Owner-only tools: hidden unless unlocked locally with PIN */
+.owner-only{display:none!important}
+body.owner-unlocked .owner-only{display:flex!important}
+@media(max-width:390px){
+ .settings-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .settings-tool{min-width:0!important;min-height:84px!important;padding:10px 8px!important;gap:7px!important}
+ .settings-tool-icon{width:30px!important;height:30px!important;flex:0 0 30px!important;font-size:17px!important}
+ .settings-tool b{font-size:10px!important;overflow-wrap:anywhere}
+ .settings-tool small{font-size:8px!important;line-height:1.25!important}
+ .settings-tool .toggle{flex:0 0 38px!important}
+}
 </style></head>
 <body><main class="app">
-<header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
+<header class="top"><div class="brand"><div class="brand-script" aria-label="Blym" id="ownerUnlockTrigger" title="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
 <section class="page active" id="home">
 <h1 class="hello" id="greet">Привет! 👋</h1><p class="sub">Пусть сегодня всё получится.</p>
 <div class="hero hero-prototype hero-day-card">
@@ -681,10 +693,10 @@ body[data-background="ocean"] .link,body[data-background="ocean"] .eyebrow{color
 <div class="settings-section-caption">ВОЗМОЖНОСТИ</div>
 <div class="settings-tools">
 <div class="card settings-tool"><div class="settings-tool-icon">♧</div><div><b>Уведомления</b><small>Напоминания об уроках</small></div><button class="toggle" id="notificationToggle" onclick="toggleNotifications()" aria-label="Переключить уведомления"></button></div>
-<button class="card settings-tool settings-tool-button" onclick="sendTestNotification()"><div class="settings-tool-icon">♢</div><div><b>Тестовое уведомление</b><small>Проверить доставку на телефон</small></div><span class="settings-chevron">›</span></button>
-<button class="card settings-tool settings-tool-button" onclick="sendClosedAppTestNotification()"><div class="settings-tool-icon">◷</div><div><b>Тест при закрытом приложении</b><small>Проверить автономную доставку через 2 минуты</small></div><span class="settings-chevron">›</span></button>
-<button class="card settings-tool settings-tool-button" onclick="checkScheduledNotifications()"><div class="settings-tool-icon">⌕</div><div><b>Диагностика напоминаний</b><small>Проверить, что Android зарегистрировал</small></div><span class="settings-chevron">›</span></button>
-<button class="card settings-tool settings-tool-button" onclick="resyncAndDiagnose()"><div class="settings-tool-icon">↻</div><div><b>Пересинхронизировать уроки</b><small>Повторить регистрацию и показать ошибки</small></div><span class="settings-chevron">›</span></button>
+<button class="card settings-tool settings-tool-button owner-only" onclick="sendTestNotification()"><div class="settings-tool-icon">♢</div><div><b>Тестовое уведомление</b><small>Проверить доставку на телефон</small></div><span class="settings-chevron">›</span></button>
+<button class="card settings-tool settings-tool-button owner-only" onclick="sendClosedAppTestNotification()"><div class="settings-tool-icon">◷</div><div><b>Тест при закрытом приложении</b><small>Проверить автономную доставку через 2 минуты</small></div><span class="settings-chevron">›</span></button>
+<button class="card settings-tool settings-tool-button owner-only" onclick="checkScheduledNotifications()"><div class="settings-tool-icon">⌕</div><div><b>Диагностика напоминаний</b><small>Проверить, что Android зарегистрировал</small></div><span class="settings-chevron">›</span></button>
+<button class="card settings-tool settings-tool-button owner-only" onclick="resyncAndDiagnose()"><div class="settings-tool-icon">↻</div><div><b>Пересинхронизировать уроки</b><small>Повторить регистрацию и показать ошибки</small></div><span class="settings-chevron">›</span></button>
 <pre id="notificationDiagnostics" class="card hint" style="white-space:pre-wrap;overflow-wrap:anywhere;display:none"></pre>
 <button class="card settings-tool settings-tool-button" onclick="page('schedule');setScheduleMode('day')"><div class="settings-tool-icon">◷</div><div><b>Время уроков</b><small>Настрой расписание</small></div><span class="settings-chevron">›</span></button>
 <button class="card settings-tool settings-tool-button" onclick="backup()"><div class="settings-tool-icon">☁</div><div><b>Резервная копия</b><small>Сохранить все данные</small></div><span class="settings-chevron">↓</span></button>
@@ -918,6 +930,48 @@ function blymInstallId(){let id=localStorage.getItem('blym-install-id');if(!id){
 async function sendBlymHeartbeat(){try{await fetch(BLYM_ANALYTICS_URL+'/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({installId:blymInstallId()}),keepalive:true});}catch(e){}}
 async function refreshBlymStats(){try{const r=await fetch(BLYM_ANALYTICS_URL+'/stats',{cache:'no-store'});if(!r.ok)return;const s=await r.json();const a=document.getElementById('usageTotal'),b=document.getElementById('usageActive'),d=document.getElementById('usageToday');if(a)a.textContent=s.totalUsers??'—';if(b)b.textContent=s.activeNow??'—';if(d)d.textContent=s.today??'—'}catch(e){}}
 function startBlymAnalytics(){sendBlymHeartbeat();refreshBlymStats();setInterval(()=>{sendBlymHeartbeat();refreshBlymStats()},120000)}
+
+/* Hidden owner mode: tap the BLYM wordmark seven times, then enter/create a PIN. */
+const BLYM_OWNER_HASH_KEY='blym-owner-pin-hash';
+const BLYM_OWNER_UNLOCK_KEY='blym-owner-unlocked';
+async function blymPinHash(pin){
+ const bytes=new TextEncoder().encode('BLYM-owner-v1:'+pin);
+ const digest=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function blymOwnerUnlock(){
+ const existing=localStorage.getItem(BLYM_OWNER_HASH_KEY);
+ if(!existing){
+  const first=prompt('Создай PIN-код владельца (не менее 4 цифр):');
+  if(first===null)return;
+  if(!/^\\d{4,12}$/.test(first)){toast('PIN должен содержать от 4 до 12 цифр');return}
+  const again=prompt('Повтори PIN-код:');
+  if(again!==first){toast('PIN-коды не совпали');return}
+  localStorage.setItem(BLYM_OWNER_HASH_KEY,await blymPinHash(first));
+  localStorage.setItem(BLYM_OWNER_UNLOCK_KEY,'1');
+  document.body.classList.add('owner-unlocked');
+  toast('Режим владельца включён ✨');
+  return;
+ }
+ const pin=prompt('PIN-код владельца:');
+ if(pin===null)return;
+ if(await blymPinHash(pin)!==existing){toast('Неверный PIN-код');return}
+ localStorage.setItem(BLYM_OWNER_UNLOCK_KEY,'1');
+ document.body.classList.add('owner-unlocked');
+ toast('Режим владельца включён ✨');
+}
+(function initOwnerMode(){
+ if(localStorage.getItem(BLYM_OWNER_UNLOCK_KEY)==='1')document.body.classList.add('owner-unlocked');
+ const trigger=document.getElementById('ownerUnlockTrigger');
+ if(!trigger)return;
+ let taps=0,last=0;
+ trigger.addEventListener('click',()=>{
+  const now=Date.now();
+  taps=now-last>1800?1:taps+1;last=now;
+  if(taps>=7){taps=0;blymOwnerUnlock()}
+ });
+})();
+
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='blym-backup.json';a.click();URL.revokeObjectURL(u)}
 function restoreBackup(input){let file=input.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v.lessons)||!Array.isArray(v.tasks))throw 0;data=v;data.profile=data.profile||{name:'',accent:'purple'};save();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}};r.readAsText(file)}
 function onFreeAppReady(){if(window.FreeApp&&window.FreeApp.permissionStatus&&window.FreeApp.permissionStatus('notifications')==='granted'&&data.profile.notifications)syncLessonNotifications()}
