@@ -664,6 +664,16 @@ body.owner-unlocked .owner-only{display:flex!important}
  .home-overview .empty-cta{font-size:11px;padding:9px 11px;gap:8px;margin-top:14px;border-radius:14px}
  .home-overview .empty-homework .empty-art{width:47%;height:72%}
 }
+
+/* Improve homework empty-card text legibility by giving the copy its own space */
+.home-overview .empty-homework .empty-copy{width:62%;left:20px;top:52%;padding-right:8px}
+.home-overview .empty-homework .empty-art{width:37%;height:72%;right:-2px;opacity:.82}
+.home-overview .empty-homework{background:linear-gradient(110deg,#21183e 0%,#1d1538 58%,#28134a 100%)!important}
+@media(max-width:480px){
+ .home-overview .empty-homework .empty-copy{width:62%;left:18px;top:52%;padding-right:7px}
+ .home-overview .empty-homework .empty-art{width:37%;height:68%;right:-3px;opacity:.78}
+ .home-overview .empty-homework .empty-copy>span{max-width:100%;line-height:1.4}
+}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym" id="ownerUnlockTrigger" title="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
