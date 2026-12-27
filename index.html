@@ -675,18 +675,18 @@ body.owner-unlocked .owner-only{display:flex!important}
  .home-overview .empty-homework .empty-copy>span{max-width:100%;line-height:1.4}
 }
 
-/* Distinct school-backpack illustration for the empty school-day hero */
+/* Backpack artwork stays decorative and never changes the hero card layout */
 .hero.hero-day-card{position:relative}
-.day-card-backpack-glow{display:none;position:absolute;z-index:0;right:2%;top:52%;transform:translateY(-50%);width:43%;height:52%;border-radius:50%;background:radial-gradient(ellipse at center,#a65bff55 0%,#7435d52b 42%,transparent 74%);filter:blur(16px);pointer-events:none}\n.day-card-backpack-art{display:none;position:absolute;z-index:1;right:5%;top:52%;transform:translateY(-50%);width:36%;max-width:225px;height:54%;object-fit:contain;overflow:visible;filter:drop-shadow(0 12px 17px #09041477) drop-shadow(0 0 10px #a95bff24);pointer-events:none;image-rendering:auto}
-.hero.hero-day-card.hero-empty .day-card-backpack-glow,.hero.hero-day-card.hero-empty .day-card-backpack-art{display:block}
+.hero.hero-day-card.hero-empty .day-card-backpack-glow{display:block;position:absolute;z-index:0;right:3%;top:54%;transform:translateY(-50%);width:38%;height:130px;border-radius:50%;background:radial-gradient(ellipse at center,#a65bff44 0%,#7435d522 45%,transparent 74%);filter:blur(13px);pointer-events:none}
+.day-card-backpack-art{display:none;position:absolute;z-index:1;right:5%;top:54%;transform:translateY(-50%);width:34%;height:clamp(112px,34vw,148px);max-width:205px;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 12px #09041466);pointer-events:none}
+.hero.hero-day-card.hero-empty .day-card-backpack-art{display:block}
 .hero.hero-day-card.hero-empty .day-card-status-copy{position:relative;z-index:2;width:66%;max-width:66%;text-shadow:0 1px 5px #160b2c66}
 .hero.hero-day-card.hero-empty .day-card-status h2,
 .hero.hero-day-card.hero-empty .day-card-status p{max-width:100%}
 @media(max-width:480px){
- .day-card-backpack-glow{right:2%;top:52%;width:43%;height:50%}\n .day-card-backpack-art{right:5%;top:52%;transform:translateY(-50%);width:36%;max-width:200px;height:54%}
+ .hero.hero-day-card.hero-empty .day-card-backpack-glow{right:3%;top:54%;width:38%;height:112px}
+ .day-card-backpack-art{right:5%;top:54%;width:34%;height:clamp(108px,33vw,132px);max-width:175px}
  .hero.hero-day-card.hero-empty .day-card-status-copy{width:66%;max-width:66%}
- .hero.hero-day-card.hero-empty .day-card-status h2,
- .hero.hero-day-card.hero-empty .day-card-status p{max-width:100%}
 }
 </style></head>
 <body><main class="app">
