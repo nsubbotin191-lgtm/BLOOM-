@@ -558,6 +558,14 @@ body[data-background="newyear"] .schedule-day-row.selected{
   box-shadow:0 0 0 1px rgba(255,198,139,.2),0 0 20px rgba(255,174,103,.13);
 }
 
+
+/* Immersive full-screen theme artwork */
+html,body{min-height:100%;background-attachment:fixed!important;background-size:cover!important;background-position:center top!important;background-repeat:no-repeat!important}
+body[data-background="midnight"] .card,body[data-background="midnight"] .hero,body[data-background="midnight"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#b58aff66;box-shadow:0 0 22px #9a6cff18,inset 0 1px 0 #ffffff16}
+body[data-background="aurora"] .card,body[data-background="aurora"] .hero,body[data-background="aurora"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#ed75e777;box-shadow:0 0 24px #e94bdc22,inset 0 1px 0 #ffffff18}
+body[data-background="ocean"] .card,body[data-background="ocean"] .hero,body[data-background="ocean"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#54d9ed77;box-shadow:0 0 24px #1bbbd522,inset 0 1px 0 #ffffff18}
+body[data-background="aurora"] .link,body[data-background="aurora"] .eyebrow{color:#ffb5ec}
+body[data-background="ocean"] .link,body[data-background="ocean"] .eyebrow{color:#8cecff}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
@@ -861,10 +869,3 @@ function restoreBackup(input){let file=input.files[0];if(!file)return;let r=new 
 function onFreeAppReady(){if(window.FreeApp&&window.FreeApp.permissionStatus&&window.FreeApp.permissionStatus('notifications')==='granted'&&data.profile.notifications)syncLessonNotifications()}
 function render(){renderHome();renderSchedule();renderTasks();renderProfile();setAccentVisual()}function setAccentVisual(){let a=data.profile.accent||'purple';document.documentElement.dataset.accent=['purple','blue','pink','green','orange'].includes(a)?a:'purple';document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===a));let n=document.getElementById('notificationToggle');if(n)n.classList.toggle('on',!!data.profile.notifications);setBackgroundVisual()}render();if(window.FreeApp)onFreeAppReady();else window.addEventListener('freeappready',onFreeAppReady,{once:true});setInterval(()=>{renderHome()},1000);
 </script></body></html>
-/* Immersive full-screen theme artwork */
-html,body{min-height:100%;background-attachment:fixed!important;background-size:cover!important;background-position:center top!important;background-repeat:no-repeat!important}
-body[data-background="midnight"] .card,body[data-background="midnight"] .hero,body[data-background="midnight"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#b58aff66;box-shadow:0 0 22px #9a6cff18,inset 0 1px 0 #ffffff16}
-body[data-background="aurora"] .card,body[data-background="aurora"] .hero,body[data-background="aurora"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#ed75e777;box-shadow:0 0 24px #e94bdc22,inset 0 1px 0 #ffffff18}
-body[data-background="ocean"] .card,body[data-background="ocean"] .hero,body[data-background="ocean"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#54d9ed77;box-shadow:0 0 24px #1bbbd522,inset 0 1px 0 #ffffff18}
-body[data-background="aurora"] .link,body[data-background="aurora"] .eyebrow{color:#ffb5ec}
-body[data-background="ocean"] .link,body[data-background="ocean"] .eyebrow{color:#8cecff}
