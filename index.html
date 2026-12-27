@@ -714,7 +714,29 @@ function changeAvatar(input){let file=input.files&&input.files[0];if(!file)retur
 function removeAvatar(){data.profile.avatar='';save();toast('Фото удалено')}
 function setAccent(a){data.profile.accent=a;setAccentVisual();save();toast('Цвет оформления изменён')}
 function setBackground(b){data.profile.background=['midnight','aurora','ocean','newyear'].includes(b)?b:'midnight';setBackgroundVisual();save();toast('Фон приложения изменён')}
-function setBackgroundVisual(){let b=data.profile.background||'midnight';if(!['midnight','aurora','ocean','newyear'].includes(b))b='midnight';const backgrounds={midnight:'radial-gradient(ellipse at 85% 0%, #7540a866, transparent 42%), linear-gradient(145deg,#090812 0%,#100b20 55%,#090812 100%)',aurora:'radial-gradient(ellipse at 92% 8%, #a13fe099, transparent 44%), radial-gradient(ellipse at 5% 72%, #205a8b88, transparent 44%), linear-gradient(145deg,#090812,#17102b 58%,#090812)',ocean:'radial-gradient(ellipse at 90% 0%, #168fc499, transparent 44%), radial-gradient(ellipse at 0% 75%, #174c8b99, transparent 46%), linear-gradient(145deg,#070d17,#0b1c2d 58%,#070d17)',newyear:'linear-gradient(rgba(13,8,15,.22),rgba(13,8,15,.22)),url(./assets/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%84%D0%BE%D0%BD%20%D1%81%20%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D1%8B%D0%BC%D0%B8%20%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B2%D1%8B%D0%BC%D0%B8%20%D0%B4%D1%83%D0%B3%D0%B0%D0%BC%D0%B8.png)'};const bg=backgrounds[b];document.documentElement.dataset.background=b;document.body.dataset.background=b;for(const el of [document.documentElement,document.body]){el.style.setProperty('background',bg,'important');el.style.setProperty('background-image',bg,'important');el.style.setProperty('background-attachment','fixed','important');el.style.setProperty('background-size',b==='newyear'?'cover':'auto','important');el.style.setProperty('background-position',b==='newyear'?'center center':'initial','important');el.style.setProperty('background-repeat',b==='newyear'?'no-repeat':'repeat','important');el.style.setProperty('background-color',b==='ocean'?'#070d17':b==='newyear'?'#100910':'#090812','important');}const app=document.querySelector('.app');if(app){app.style.setProperty('background','transparent','important');app.style.setProperty('background-color','transparent','important')}document.querySelectorAll('[data-background-choice]').forEach(x=>x.classList.toggle('selected',x.dataset.backgroundChoice===b))}
+function setBackgroundVisual(){
+ let b=data.profile.background||'midnight';
+ if(!['midnight','aurora','ocean','newyear'].includes(b))b='midnight';
+ const images={midnight:'./assets/theme-midnight.svg',aurora:'./assets/theme-aurora.svg',ocean:'./assets/theme-ocean.svg'};
+ const overlays={midnight:'rgba(8,5,20,.30)',aurora:'rgba(17,5,27,.28)',ocean:'rgba(2,17,30,.28)'};
+ const bg=b==='newyear'
+  ? 'linear-gradient(rgba(13,8,15,.20),rgba(13,8,15,.20)),url(./assets/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D1%84%D0%BE%D0%BD%20%D1%81%20%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D1%8B%D0%BC%D0%B8%20%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%B2%D1%8B%D0%BC%D0%B8%20%D0%B4%D1%83%D0%B3%D0%B0%D0%BC%D0%B8.png)'
+  : 'linear-gradient('+overlays[b]+','+overlays[b]+'),url('+images[b]+')';
+ document.documentElement.dataset.background=b;
+ document.body.dataset.background=b;
+ for(const el of [document.documentElement,document.body]){
+  el.style.setProperty('background',bg,'important');
+  el.style.setProperty('background-image',bg,'important');
+  el.style.setProperty('background-attachment','fixed','important');
+  el.style.setProperty('background-size','cover','important');
+  el.style.setProperty('background-position','center top','important');
+  el.style.setProperty('background-repeat','no-repeat','important');
+  el.style.setProperty('background-color',b==='ocean'?'#031322':b==='aurora'?'#10051f':b==='newyear'?'#100910':'#08051c','important');
+ }
+ const app=document.querySelector('.app');
+ if(app){app.style.setProperty('background','transparent','important');app.style.setProperty('background-color','transparent','important')}
+ document.querySelectorAll('[data-background-choice]').forEach(x=>x.classList.toggle('selected',x.dataset.backgroundChoice===b));
+}
 function toggleNotifications(){if(data.profile.notifications){data.profile.notifications=false;syncLessonNotifications();save();toast('Уведомления выключены')}else enableNotifications()}
 async function enableNotifications(){
  const bridge=window.FreeApp;
@@ -839,3 +861,10 @@ function restoreBackup(input){let file=input.files[0];if(!file)return;let r=new 
 function onFreeAppReady(){if(window.FreeApp&&window.FreeApp.permissionStatus&&window.FreeApp.permissionStatus('notifications')==='granted'&&data.profile.notifications)syncLessonNotifications()}
 function render(){renderHome();renderSchedule();renderTasks();renderProfile();setAccentVisual()}function setAccentVisual(){let a=data.profile.accent||'purple';document.documentElement.dataset.accent=['purple','blue','pink','green','orange'].includes(a)?a:'purple';document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===a));let n=document.getElementById('notificationToggle');if(n)n.classList.toggle('on',!!data.profile.notifications);setBackgroundVisual()}render();if(window.FreeApp)onFreeAppReady();else window.addEventListener('freeappready',onFreeAppReady,{once:true});setInterval(()=>{renderHome()},1000);
 </script></body></html>
+/* Immersive full-screen theme artwork */
+html,body{min-height:100%;background-attachment:fixed!important;background-size:cover!important;background-position:center top!important;background-repeat:no-repeat!important}
+body[data-background="midnight"] .card,body[data-background="midnight"] .hero,body[data-background="midnight"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#b58aff66;box-shadow:0 0 22px #9a6cff18,inset 0 1px 0 #ffffff16}
+body[data-background="aurora"] .card,body[data-background="aurora"] .hero,body[data-background="aurora"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#ed75e777;box-shadow:0 0 24px #e94bdc22,inset 0 1px 0 #ffffff18}
+body[data-background="ocean"] .card,body[data-background="ocean"] .hero,body[data-background="ocean"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#54d9ed77;box-shadow:0 0 24px #1bbbd522,inset 0 1px 0 #ffffff18}
+body[data-background="aurora"] .link,body[data-background="aurora"] .eyebrow{color:#ffb5ec}
+body[data-background="ocean"] .link,body[data-background="ocean"] .eyebrow{color:#8cecff}
