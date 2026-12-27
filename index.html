@@ -611,6 +611,8 @@ body[data-background="aurora"] .card,body[data-background="aurora"] .hero,body[d
 body[data-background="ocean"] .card,body[data-background="ocean"] .hero,body[data-background="ocean"] .stat{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:#54d9ed77;box-shadow:0 0 24px #1bbbd522,inset 0 1px 0 #ffffff18}
 body[data-background="aurora"] .link,body[data-background="aurora"] .eyebrow{color:#ffb5ec}
 body[data-background="ocean"] .link,body[data-background="ocean"] .eyebrow{color:#8cecff}
+
+.usage-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.usage-stats>div{padding:13px 8px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px;background:rgba(255,255,255,.045);text-align:center}.usage-stats strong{display:block;font-size:23px;line-height:1.2;color:var(--accent,#d6b3ff)}.usage-stats small{display:block;margin-top:5px;font-size:10px;color:var(--muted,#aaa)}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
@@ -688,6 +690,7 @@ body[data-background="ocean"] .link,body[data-background="ocean"] .eyebrow{color
 <button class="card settings-tool settings-tool-button" onclick="backup()"><div class="settings-tool-icon">☁</div><div><b>Резервная копия</b><small>Сохранить все данные</small></div><span class="settings-chevron">↓</span></button>
 <label class="card settings-tool settings-tool-button settings-import"><div class="settings-tool-icon">↥</div><div><b>Импорт данных</b><small>Восстановить копию</small></div><span class="settings-chevron">›</span><input type="file" accept="application/json" hidden onchange="restoreBackup(this)"></label>
 </div>
+<div class="card settings-card" id="blymUsageCard"><div class="settings-section-title"><span class="settings-section-icon">✦</span><div><b>Пользователи BLYM</b><p class="hint">Анонимная статистика приложения</p></div></div><div class="usage-stats"><div><strong id="usageTotal">—</strong><small>Всего устройств</small></div><div><strong id="usageActive">—</strong><small>Сейчас активны</small></div><div><strong id="usageToday">—</strong><small>Сегодня</small></div></div><p class="hint">Без регистрации и личных данных. Учитываются только случайный ID установки и время активности.</p></div>
 <div class="card settings-about"><div class="settings-about-mark">B</div><div><b>BLYM</b><small>YOUR SCHOOL SPACE · v0.5</small></div><span>Твоё школьное пространство</span></div>
 <p class="settings-footnote">Данные хранятся на этом устройстве. Не забывай делать резервные копии.</p>
 </section></main>
@@ -909,8 +912,14 @@ async function resyncAndDiagnose(){
  try{await syncLessonNotifications()}catch(e){if(out)out.textContent='Ошибка синхронизации: '+String(e)}
  checkScheduledNotifications();
 }
+
+const BLYM_ANALYTICS_URL='https://blym-analytics.nsubbotin191.workers.dev';
+function blymInstallId(){let id=localStorage.getItem('blym-install-id');if(!id){id=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});localStorage.setItem('blym-install-id',id)}return id}
+async function sendBlymHeartbeat(){try{await fetch(BLYM_ANALYTICS_URL+'/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({installId:blymInstallId()}),keepalive:true});}catch(e){}}
+async function refreshBlymStats(){try{const r=await fetch(BLYM_ANALYTICS_URL+'/stats',{cache:'no-store'});if(!r.ok)return;const s=await r.json();const a=document.getElementById('usageTotal'),b=document.getElementById('usageActive'),d=document.getElementById('usageToday');if(a)a.textContent=s.totalUsers??'—';if(b)b.textContent=s.activeNow??'—';if(d)d.textContent=s.today??'—'}catch(e){}}
+function startBlymAnalytics(){sendBlymHeartbeat();refreshBlymStats();setInterval(()=>{sendBlymHeartbeat();refreshBlymStats()},120000)}
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='blym-backup.json';a.click();URL.revokeObjectURL(u)}
 function restoreBackup(input){let file=input.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v.lessons)||!Array.isArray(v.tasks))throw 0;data=v;data.profile=data.profile||{name:'',accent:'purple'};save();toast('Данные восстановлены')}catch(e){toast('Не удалось прочитать файл')}};r.readAsText(file)}
 function onFreeAppReady(){if(window.FreeApp&&window.FreeApp.permissionStatus&&window.FreeApp.permissionStatus('notifications')==='granted'&&data.profile.notifications)syncLessonNotifications()}
-function render(){renderHome();renderSchedule();renderTasks();renderProfile();setAccentVisual()}function setAccentVisual(){let a=data.profile.accent||'purple';document.documentElement.dataset.accent=['purple','blue','pink','green','orange'].includes(a)?a:'purple';document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===a));let n=document.getElementById('notificationToggle');if(n)n.classList.toggle('on',!!data.profile.notifications);setBackgroundVisual()}render();if(window.FreeApp)onFreeAppReady();else window.addEventListener('freeappready',onFreeAppReady,{once:true});setInterval(()=>{renderHome()},1000);
+function render(){renderHome();renderSchedule();renderTasks();renderProfile();setAccentVisual()}function setAccentVisual(){let a=data.profile.accent||'purple';document.documentElement.dataset.accent=['purple','blue','pink','green','orange'].includes(a)?a:'purple';document.querySelectorAll('[data-accent-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.accentChoice===a));let n=document.getElementById('notificationToggle');if(n)n.classList.toggle('on',!!data.profile.notifications);setBackgroundVisual()}render();startBlymAnalytics();if(window.FreeApp)onFreeAppReady();else window.addEventListener('freeappready',onFreeAppReady,{once:true});setInterval(()=>{renderHome()},1000);
 </script></body></html>
