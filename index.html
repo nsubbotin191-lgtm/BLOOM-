@@ -476,6 +476,51 @@ body[data-background="newyear"] .link,body[data-background="newyear"] .eyebrow{c
 body[data-background="newyear"] .bottom{background:rgba(17,10,17,.94)!important;border-top:1px solid rgba(255,184,117,.34)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 body[data-background="newyear"] .nav button.active{color:#ffd18b!important}
 
+
+/* Theme-matched glass navigation for Midnight, Aurora and Ocean */
+body[data-background="midnight"] .bottom{
+  background:linear-gradient(180deg,rgba(24,16,42,.70),rgba(10,7,23,.82))!important;
+  border-top:1px solid rgba(183,139,255,.30)!important;
+  box-shadow:0 -10px 32px rgba(0,0,0,.24),0 -1px 18px rgba(157,105,255,.10);
+  backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+}
+body[data-background="midnight"] .nav button.active{
+  color:#e4caff!important;
+  background:linear-gradient(145deg,rgba(105,62,157,.42),rgba(49,29,79,.42))!important;
+  border:1px solid rgba(190,151,255,.42);
+  box-shadow:inset 0 1px 10px rgba(224,195,255,.09),0 0 20px rgba(157,105,255,.16)!important;
+}
+body[data-background="aurora"] .bottom{
+  background:linear-gradient(180deg,rgba(47,17,57,.68),rgba(17,8,31,.82))!important;
+  border-top:1px solid rgba(244,119,226,.32)!important;
+  box-shadow:0 -10px 32px rgba(0,0,0,.24),0 -1px 20px rgba(226,75,211,.12);
+  backdrop-filter:blur(20px) saturate(145%);
+  -webkit-backdrop-filter:blur(20px) saturate(145%);
+}
+body[data-background="aurora"] .nav button.active{
+  color:#ffd0f2!important;
+  background:linear-gradient(145deg,rgba(150,53,143,.40),rgba(70,28,92,.42))!important;
+  border:1px solid rgba(245,143,224,.44);
+  box-shadow:inset 0 1px 10px rgba(255,215,246,.09),0 0 20px rgba(229,78,207,.17)!important;
+}
+body[data-background="ocean"] .bottom{
+  background:linear-gradient(180deg,rgba(5,39,57,.70),rgba(4,16,31,.84))!important;
+  border-top:1px solid rgba(89,218,239,.32)!important;
+  box-shadow:0 -10px 32px rgba(0,0,0,.25),0 -1px 20px rgba(37,190,224,.12);
+  backdrop-filter:blur(20px) saturate(145%);
+  -webkit-backdrop-filter:blur(20px) saturate(145%);
+}
+body[data-background="ocean"] .nav button.active{
+  color:#b8f5ff!important;
+  background:linear-gradient(145deg,rgba(21,111,139,.42),rgba(9,48,76,.45))!important;
+  border:1px solid rgba(105,226,245,.45);
+  box-shadow:inset 0 1px 10px rgba(201,249,255,.09),0 0 20px rgba(37,190,224,.17)!important;
+}
+body[data-background="midnight"] .nav button:not(.active),
+body[data-background="aurora"] .nav button:not(.active),
+body[data-background="ocean"] .nav button:not(.active){color:rgba(226,218,242,.68)}
+
 /* BLYM navigation glass refinement */
 body[data-background="newyear"] .bottom{
   background:linear-gradient(180deg,rgba(35,19,29,.72),rgba(17,10,19,.78))!important;
