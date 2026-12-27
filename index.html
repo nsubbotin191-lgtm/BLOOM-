@@ -625,6 +625,19 @@ body.owner-unlocked .owner-only{display:flex!important}
  .settings-tool small{font-size:8px!important;line-height:1.25!important}
  .settings-tool .toggle{flex:0 0 38px!important}
 }
+
+/* Global quick-add action available from every tab */
+.global-add{position:fixed;right:max(20px,calc((100vw - 520px)/2 + 20px));bottom:calc(94px + env(safe-area-inset-bottom));z-index:7;width:58px;height:58px;border:1px solid #ffffff70;border-radius:20px;background:linear-gradient(145deg,var(--accent,#b47aff),var(--accent2,#7041c3));color:#fff;font-size:34px;line-height:1;box-shadow:0 9px 28px #0008,0 0 22px color-mix(in srgb,var(--accent,#a879ff) 35%,transparent);display:grid;place-items:center}
+.global-add:active{transform:scale(.94)}
+.quick-add-backdrop{position:fixed;inset:0;z-index:9;background:#080510aa;backdrop-filter:blur(7px);display:none;align-items:flex-end;justify-content:center;padding:16px 16px calc(92px + env(safe-area-inset-bottom))}
+.quick-add-backdrop.open{display:flex}
+.quick-add-sheet{width:min(100%,520px);padding:17px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#21172e,#110e1b);box-shadow:0 18px 55px #0009}
+.quick-add-title{font:800 17px Manrope;margin:0 0 13px}
+.quick-add-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick-add-choice{display:flex;align-items:center;gap:10px;min-width:0;padding:14px 11px;border:1px solid var(--line);border-radius:16px;background:#ffffff09;color:var(--text);text-align:left}
+.quick-add-choice>span:first-child{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft,#382650);color:var(--accent,#c59aff);font-size:21px}
+.quick-add-choice b,.quick-add-choice small{display:block}.quick-add-choice b{font-size:12px}.quick-add-choice small{font-size:9px;color:var(--muted);margin-top:3px}
+@media(max-width:390px){.global-add{right:15px;bottom:calc(88px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:18px}}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym" id="ownerUnlockTrigger" title="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
@@ -706,7 +719,18 @@ body.owner-unlocked .owner-only{display:flex!important}
 <div class="card settings-about"><div class="settings-about-mark">B</div><div><b>BLYM</b><small>YOUR SCHOOL SPACE · v0.5</small></div><span>Твоё школьное пространство</span></div>
 <p class="settings-footnote">Данные хранятся на этом устройстве. Не забывай делать резервные копии.</p>
 </section></main>
-<nav class="bottom"><div class="nav">
+
+<button class="global-add" type="button" aria-label="Быстро добавить" onclick="toggleQuickAdd(true)">＋</button>
+<div class="quick-add-backdrop" id="quickAddBackdrop" onclick="if(event.target===this)toggleQuickAdd(false)">
+ <div class="quick-add-sheet">
+  <div class="quick-add-title">Что добавим?</div>
+  <div class="quick-add-actions">
+   <button class="quick-add-choice" type="button" onclick="toggleQuickAdd(false);openModal('lessonModal')"><span>▦</span><span><b>Новый урок</b><small>Добавить в расписание</small></span></button>
+   <button class="quick-add-choice" type="button" onclick="toggleQuickAdd(false);openModal('taskModal')"><span>✓</span><span><b>Домашнее задание</b><small>Записать новое задание</small></span></button>
+  </div>
+ </div>
+</div>
+\n<nav class="bottom"><div class="nav">
 <button class="active" data-page="home" onclick="page('home')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-17a.5.5 0 0 1-.5-.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 21v-6.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V21" fill="none" stroke="#171020" stroke-width="1.8" stroke-linecap="round"/></svg></span>Главная</button>
 <button data-page="schedule" onclick="page('schedule')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2M8 17h2m4 0h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Расписание</button>
 <button data-page="homework" onclick="page('homework')"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m7.5 12.2 3 3 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Задания</button>
@@ -724,7 +748,7 @@ body.owner-unlocked .owner-only{display:flex!important}
 <script>
 const DAYS=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],SHORT=['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'],today=(new Date().getDay()+6)%7,KEY='bloom-v1';let selected=today,filter='active',editingLesson=null,editingTask=null,data=read();data.lessons=data.lessons||[];data.tasks=data.tasks||[];data.profile=data.profile||{name:'',accent:'purple'};
 function read(){try{return JSON.parse(localStorage.getItem(KEY))||{lessons:[],tasks:[]}}catch(e){return{lessons:[],tasks:[]}}}function save(){localStorage.setItem(KEY,JSON.stringify(data));render();syncLessonNotifications()}function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function page(n){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===n));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));if(n==='schedule')renderSchedule();if(n==='homework')renderTasks();scrollTo(0,0)}function openModal(id){if(id==='lessonModal')prepareLessonForm();if(id==='bulkModal')openBulk();if(id==='taskModal')prepareTaskForm();document.getElementById(id).classList.add('open')}function closeModal(id){document.getElementById(id).classList.remove('open')}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function toggleQuickAdd(open){const el=document.getElementById('quickAddBackdrop');if(el)el.classList.toggle('open',!!open)}\nfunction page(n){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===n));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));if(n==='schedule')renderSchedule();if(n==='homework')renderTasks();scrollTo(0,0)}function openModal(id){if(id==='lessonModal')prepareLessonForm();if(id==='bulkModal')openBulk();if(id==='taskModal')prepareTaskForm();document.getElementById(id).classList.add('open')}function closeModal(id){document.getElementById(id).classList.remove('open')}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
 function lessonCard(x,withDelete=false){let attached=data.tasks.filter(t=>t.lessonId===x.id);return '<div class="card lesson-card-wrap"><div class="lesson"><div class="ltime">'+esc(x.start)+'</div><div class="bar"></div><div class="linfo"><div class="lname">'+esc(x.title)+'</div><div class="lmeta">'+esc(x.teacher||'Урок')+' · до '+esc(x.end)+'</div></div>'+(x.room?'<span class="room">'+esc(x.room)+'</span>':'')+'<button class="lesson-home-add" aria-label="Добавить домашнее задание" title="Добавить домашнее задание" onclick="openTaskForLesson(\''+x.id+'\')">＋</button>'+(withDelete?'<button class="del" onclick="removeLesson(\''+x.id+'\')">×</button>':'')+'</div>'+(attached.length?'<div class="lesson-homework">'+attached.map(t=>'<div class="lesson-task '+(t.done?'completed':'')+'"><button class="check '+(t.done?'done':'')+'" onclick="toggleTask(\''+t.id+'\')">'+(t.done?'✓':'')+'</button><div class="taskbody"><div class="tasktitle">'+esc(t.title)+'</div><div class="taskmeta">'+(t.due?'До '+new Date(t.due+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'Домашнее задание')+(t.note?' · '+esc(t.note):'')+'</div></div><button class="del" aria-label="Удалить задание" onclick="removeTask(\''+t.id+'\')">×</button></div>').join('')+'</div>':'')+'</div>'}
 function renderHome(){
 let now=new Date(),clock=now.toTimeString().slice(0,5),list=data.lessons.filter(x=>x.day===today).sort((a,b)=>a.start.localeCompare(b.start)),current=list.find(x=>x.start<=clock&&clock<x.end),next=list.find(x=>x.start>clock),featured=current||next;
