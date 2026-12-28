@@ -700,29 +700,6 @@ body.owner-unlocked .owner-only{display:flex!important}
 .blym-telegram-button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:11px 13px;border-radius:13px;background:linear-gradient(110deg,#a879ff,#7041c3);color:#fff;text-decoration:none;font-size:11px;font-weight:800;box-shadow:0 5px 16px #8050c744}
 @media(max-width:390px){.blym-telegram-card{gap:10px;padding:13px;border-radius:19px}.blym-telegram-mark{width:40px;height:40px;flex-basis:40px;border-radius:13px}.blym-telegram-copy strong{font-size:12px}.blym-telegram-copy>span:last-child{font-size:10px}.blym-telegram-button{padding:10px 9px;font-size:10px}}
 
-/* Personal identity card and name designer */
-.blym-id-card{position:relative;overflow:hidden;margin:0 0 13px;padding:17px 18px 14px;border:1px solid #b77cff77;border-radius:23px;background:radial-gradient(ellipse at 86% 12%,#9d54dc66,transparent 45%),linear-gradient(135deg,#25133f,#120f24 64%,#321b51);box-shadow:inset 0 1px 0 #fff2,0 0 25px #8746c52a}
-.blym-id-card:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #d5a5ff22;border-radius:50%;right:-95px;top:-135px;box-shadow:0 0 0 18px #d5a5ff0a,0 0 0 38px #d5a5ff08;pointer-events:none}
-.blym-id-top,.blym-id-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:8px;letter-spacing:1.8px;color:#c9b1e6}
-.blym-id-mark{font:800 10px Manrope;color:#e8d6ff;letter-spacing:1.5px}
-.blym-id-main{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:22px 0 20px}
-.blym-id-avatar{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;overflow:hidden;border-radius:19px;border:1px solid #e4c4ff99;background:linear-gradient(145deg,#a879ff,#59338f);color:#fff;font:800 27px Manrope;box-shadow:0 0 0 4px #b67cff22,0 8px 24px #0005}
-.blym-id-avatar img{width:100%;height:100%;object-fit:cover}
-.blym-id-person{min-width:0}.blym-id-name{font-size:clamp(24px,6vw,34px);line-height:1.12;overflow-wrap:anywhere}.blym-id-caption{font-size:11px;color:#c0b1d3;margin-top:7px}
-.blym-id-bottom{padding-top:11px;border-top:1px solid #ffffff20;color:#b9a2d5}
-.blym-designer{padding:17px;margin-bottom:15px}.blym-designer-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.blym-designer-heading b{font:800 16px Manrope}.blym-designer-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:var(--accent-soft);color:var(--accent);font:800 18px Manrope}
-.blym-designer-label{font-size:9px;letter-spacing:1.8px;color:var(--muted);margin:15px 0 9px}.blym-choice-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.blym-style-choice{min-width:0;padding:10px 3px 8px;border:1px solid var(--line);border-radius:13px;background:#100d1b;color:var(--text)}.blym-style-choice>span{display:block;font-size:23px;line-height:1.2;color:#e4caff}.blym-style-choice small,.blym-card-theme small{display:block;margin-top:5px;font-size:8px;color:var(--muted)}
-.blym-style-choice.selected,.blym-card-theme.selected{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 0 14px color-mix(in srgb,var(--accent) 16%,transparent)}
-.name-style-script{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic}.name-style-serif{font-family:Georgia,serif;font-weight:600}.name-style-rounded{font-family:"Trebuchet MS",sans-serif;font-weight:800;letter-spacing:-1px}.name-style-mono{font-family:monospace;font-weight:700;letter-spacing:1px}
-.blym-name-colors{display:flex;gap:14px;align-items:center;padding:5px 3px}.blym-name-color{width:31px;height:31px;border:2px solid #ffffff20;border-radius:50%;padding:0}.blym-name-color.selected{outline:2px solid var(--accent);outline-offset:3px}
-.color-lilac{background:linear-gradient(145deg,#e7c7ff,#9d65ef)}.color-gold{background:linear-gradient(145deg,#ffe4a3,#d58b39)}.color-blue{background:linear-gradient(145deg,#c1eaff,#5798ed)}.color-pink{background:linear-gradient(145deg,#ffd0ed,#df69b5)}.color-white{background:linear-gradient(145deg,#fff,#b9b3c5)}
-.name-color-lilac .blym-id-name{color:#ead8ff;text-shadow:0 0 18px #bb82ff88}.name-color-gold .blym-id-name{color:#ffe0a2;text-shadow:0 0 18px #e6a84c99}.name-color-blue .blym-id-name{color:#bde7ff;text-shadow:0 0 18px #65baff99}.name-color-pink .blym-id-name{color:#ffc8ec;text-shadow:0 0 18px #ed80c699}.name-color-white .blym-id-name{color:#fff;text-shadow:0 0 15px #ffffff77}
-.blym-card-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.blym-card-theme{min-width:0;padding:7px;border:1px solid var(--line);border-radius:13px;background:#100d1b;color:var(--text)}.blym-card-theme>span{display:block;height:42px;border-radius:8px;border:1px solid #ffffff20}
-.theme-night>span{background:radial-gradient(ellipse at 80% 10%,#7041aa,transparent 55%),linear-gradient(135deg,#291443,#100d20)}.theme-aurora>span{background:linear-gradient(125deg,#15294e,#5b2874 55%,#c06bb2)}.theme-ocean>span{background:linear-gradient(125deg,#092f43,#176c88 60%,#77c9d4)}
-.card-style-aurora{background:radial-gradient(ellipse at 90% 0%,#d45fc555,transparent 48%),linear-gradient(135deg,#18254b,#28123c 65%,#59285d)}.card-style-ocean{background:radial-gradient(ellipse at 90% 0%,#48c5d455,transparent 48%),linear-gradient(135deg,#092e43,#10233b 65%,#164e68)}
-.blym-designer-note{margin:13px 2px 0}
-@media(max-width:390px){.blym-id-card{padding:15px}.blym-id-main{padding:18px 0}.blym-id-avatar{width:54px;height:54px;flex-basis:54px}.blym-style-choice small{font-size:7px}.blym-name-colors{gap:12px}}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym" id="ownerUnlockTrigger" title="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
@@ -774,36 +751,6 @@ body.owner-unlocked .owner-only{display:flex!important}
 <div class="settings-heading"><div><h1 class="hello">Настройки</h1><p class="sub">Собери BLYM под себя.</p></div><div class="settings-heading-icon">⚙</div></div>
 <div class="settings-profile card">
 <div class="settings-avatar-wrap"><button class="settings-avatar" id="profileAvatarButton" type="button" onclick="document.getElementById('avatarInput').click()" aria-label="Изменить аватар"><span id="avatarInitial">B</span><img id="avatarImage" alt="Аватар профиля" hidden></button><input id="avatarInput" type="file" accept="image/*" hidden onchange="changeAvatar(this)"><button class="avatar-edit" type="button" onclick="document.getElementById('avatarInput').click()">Фото</button></div><div class="settings-profile-main"><div class="settings-profile-title"><b id="profilePreview">Мой BLYM</b><span class="settings-status">МОЙ ПРОФИЛЬ</span></div><div class="profile-name-display" id="profileNameDisplay">Мой BLYM</div><div class="profile-name-edit" id="profileNameEdit" hidden><label class="field"><span>Как тебя зовут?</span><input id="profileInput" maxlength="32" placeholder="Твоё имя"></label><div class="profile-edit-actions"><button class="btn settings-save" onclick="saveProfile()">Сохранить имя</button><button class="profile-cancel" onclick="cancelProfileEdit()">Отмена</button></div></div><button class="profile-change-name" id="profileEditButton" onclick="editProfileName()">Изменить имя</button><button class="profile-remove-avatar" id="removeAvatarButton" onclick="removeAvatar()" hidden>Удалить фото</button></div>
-</div>
-<div class="card blym-id-card" id="blymIdentityCard">
- <div class="blym-id-top"><span>ТВОЯ КАРТОЧКА BLYM</span><span class="blym-id-mark">BLYM ✦</span></div>
- <div class="blym-id-main"><div class="blym-id-avatar" id="identityAvatar">B</div><div class="blym-id-person"><div class="blym-id-name name-style-script" id="identityName">Твоё имя</div><div class="blym-id-caption">Ученик · личное пространство</div></div></div>
- <div class="blym-id-bottom"><span>МОЙ СТИЛЬ</span><span>ТВОЙ BLYM</span></div>
-</div>
-<div class="card blym-designer">
- <div class="blym-designer-heading"><div><b>Дизайнер имени</b><p class="hint">Настрой отображение своего имени на карточке</p></div><span class="blym-designer-icon">Aa</span></div>
- <div class="blym-designer-label">ШРИФТ</div>
- <div class="blym-choice-row">
-  <button type="button" class="blym-style-choice selected" data-name-style="script" onclick="setNameStyle('script')"><span class="name-style-script">Aa</span><small>Рукописный</small></button>
-  <button type="button" class="blym-style-choice" data-name-style="serif" onclick="setNameStyle('serif')"><span class="name-style-serif">Aa</span><small>Элегантный</small></button>
-  <button type="button" class="blym-style-choice" data-name-style="rounded" onclick="setNameStyle('rounded')"><span class="name-style-rounded">Aa</span><small>Мягкий</small></button>
-  <button type="button" class="blym-style-choice" data-name-style="mono" onclick="setNameStyle('mono')"><span class="name-style-mono">Aa</span><small>Техно</small></button>
- </div>
- <div class="blym-designer-label">ЦВЕТ ИМЕНИ</div>
- <div class="blym-name-colors">
-  <button type="button" class="blym-name-color color-lilac selected" data-name-color="lilac" onclick="setNameColor('lilac')" aria-label="Лавандовый"></button>
-  <button type="button" class="blym-name-color color-gold" data-name-color="gold" onclick="setNameColor('gold')" aria-label="Золотой"></button>
-  <button type="button" class="blym-name-color color-blue" data-name-color="blue" onclick="setNameColor('blue')" aria-label="Голубой"></button>
-  <button type="button" class="blym-name-color color-pink" data-name-color="pink" onclick="setNameColor('pink')" aria-label="Розовый"></button>
-  <button type="button" class="blym-name-color color-white" data-name-color="white" onclick="setNameColor('white')" aria-label="Белый"></button>
- </div>
- <div class="blym-designer-label">ОФОРМЛЕНИЕ КАРТОЧКИ</div>
- <div class="blym-card-themes">
-  <button type="button" class="blym-card-theme theme-night selected" data-card-style="night" onclick="setCardStyle('night')"><span></span><small>Полночь</small></button>
-  <button type="button" class="blym-card-theme theme-aurora" data-card-style="aurora" onclick="setCardStyle('aurora')"><span></span><small>Сияние</small></button>
-  <button type="button" class="blym-card-theme theme-ocean" data-card-style="ocean" onclick="setCardStyle('ocean')"><span></span><small>Океан</small></button>
- </div>
- <p class="hint blym-designer-note">Изменения сохраняются на этом устройстве и сразу видны в карточке.</p>
 </div>
 <div class="card settings-card settings-appearance">
 <div class="settings-section-title"><span class="settings-section-icon">✦</span><div><b>Оформление</b><p class="hint">Цвета и атмосфера приложения</p></div></div>
@@ -993,11 +940,7 @@ document.getElementById('taskForm').onsubmit=e=>{e.preventDefault();let x=Object
 function editProfileName(){document.getElementById('profileNameEdit').hidden=false;document.getElementById('profileEditButton').hidden=true;document.getElementById('profileInput').value=data.profile.name||'';document.getElementById('profileInput').focus()}
 function cancelProfileEdit(){document.getElementById('profileNameEdit').hidden=true;document.getElementById('profileEditButton').hidden=false}
 function saveProfile(){let name=document.getElementById('profileInput').value.trim();if(!name){toast('Введи имя');return}data.profile.name=name;save();toast('Имя сохранено')}
-function renderProfile(){let name=data.profile.name||'';document.getElementById('profilePreview').textContent=name||'Мой BLYM';document.getElementById('profileNameDisplay').textContent=name||'Добавь своё имя';document.getElementById('profileInput').value=name;document.getElementById('profileNameEdit').hidden=true;document.getElementById('profileEditButton').hidden=false;let avatar=data.profile.avatar||'';let img=document.getElementById('avatarImage'),initial=document.getElementById('avatarInitial');img.src=avatar;img.hidden=!avatar;initial.hidden=!!avatar;initial.textContent=(name||'B').trim().charAt(0).toUpperCase();document.getElementById('removeAvatarButton').hidden=!avatar;renderIdentityCard()}
-function renderIdentityCard(){const p=data.profile||{},name=p.name||'Твоё имя',card=document.getElementById('blymIdentityCard'),nameEl=document.getElementById('identityName'),avatarEl=document.getElementById('identityAvatar');if(!card||!nameEl||!avatarEl)return;nameEl.textContent=name;nameEl.className='blym-id-name name-style-'+(['script','serif','rounded','mono'].includes(p.nameStyle)?p.nameStyle:'script');card.classList.remove('name-color-lilac','name-color-gold','name-color-blue','name-color-pink','name-color-white','card-style-aurora','card-style-ocean');card.classList.add('name-color-'+(['lilac','gold','blue','pink','white'].includes(p.nameColor)?p.nameColor:'lilac'),'card-style-'+(['night','aurora','ocean'].includes(p.cardStyle)?p.cardStyle:'night'));avatarEl.innerHTML='';if(p.avatar){const img=document.createElement('img');img.src=p.avatar;img.alt='';avatarEl.appendChild(img)}else avatarEl.textContent=name==='Твоё имя'?'B':name.trim().charAt(0).toUpperCase();document.querySelectorAll('[data-name-style]').forEach(x=>x.classList.toggle('selected',x.dataset.nameStyle===(p.nameStyle||'script')));document.querySelectorAll('[data-name-color]').forEach(x=>x.classList.toggle('selected',x.dataset.nameColor===(p.nameColor||'lilac')));document.querySelectorAll('[data-card-style]').forEach(x=>x.classList.toggle('selected',x.dataset.cardStyle===(p.cardStyle||'night')))}
-function setNameStyle(v){if(!['script','serif','rounded','mono'].includes(v))return;data.profile.nameStyle=v;renderIdentityCard();save()}
-function setNameColor(v){if(!['lilac','gold','blue','pink','white'].includes(v))return;data.profile.nameColor=v;renderIdentityCard();save()}
-function setCardStyle(v){if(!['night','aurora','ocean'].includes(v))return;data.profile.cardStyle=v;renderIdentityCard();save()}
+function renderProfile(){let name=data.profile.name||'';document.getElementById('profilePreview').textContent=name||'Мой BLYM';document.getElementById('profileNameDisplay').textContent=name||'Добавь своё имя';document.getElementById('profileInput').value=name;document.getElementById('profileNameEdit').hidden=true;document.getElementById('profileEditButton').hidden=false;let avatar=data.profile.avatar||'';let img=document.getElementById('avatarImage'),initial=document.getElementById('avatarInitial');img.src=avatar;img.hidden=!avatar;initial.hidden=!!avatar;initial.textContent=(name||'B').trim().charAt(0).toUpperCase();document.getElementById('removeAvatarButton').hidden=!avatar}
 function changeAvatar(input){let file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Выбери изображение');input.value='';return}if(file.size>12*1024*1024){toast('Фото слишком большое (максимум 12 МБ)');input.value='';return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement('canvas'),scale=Math.min(1,512/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);data.profile.avatar=canvas.toDataURL('image/jpeg',.82);save();toast('Аватар обновлён ✨');input.value=''};img.onerror=()=>toast('Не удалось открыть изображение');img.src=reader.result};reader.readAsDataURL(file)}
 function removeAvatar(){data.profile.avatar='';save();toast('Фото удалено')}
 function setAccent(a){data.profile.accent=a;setAccentVisual();save();toast('Цвет оформления изменён')}
