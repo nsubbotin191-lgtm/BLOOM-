@@ -706,6 +706,24 @@ body.owner-unlocked .owner-only{display:flex!important}
 
 /* BLYM Study workspace */
 .study-intro{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px;border:1px solid #ffffff16;border-radius:20px;background:linear-gradient(125deg,#302052,#191626 72%);margin:8px 0 20px}.study-intro b{display:block;font:800 16px Manrope}.study-intro p{font-size:11px;color:#c0b4d2;line-height:1.5;margin:6px 0 0}.study-intro-icon{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:16px;background:#a879ff24;color:#c9a7ff;font-size:25px}.study-section-title{font:800 15px Manrope;margin:22px 2px 11px}.study-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.study-tool{min-width:0;text-align:left;color:var(--text);border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#191525,#12101b);padding:14px}.study-tool-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#a879ff20;color:#c7a2ff;font-size:19px;margin-bottom:10px}.study-tool b{display:block;font-size:13px}.study-tool small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:5px}.study-calculator{padding:15px;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(145deg,#1b1729,#12101b);margin-top:12px}.study-calc-display{width:100%;min-height:58px;border:1px solid #55436c;border-radius:14px;background:#0d0b15;color:#fff;padding:14px;font:600 19px Manrope;outline:none}.study-calc-display:focus{border-color:var(--violet)}.study-calc-result{min-height:62px;padding:12px 3px 8px}.study-calc-result small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.study-calc-result strong{font:800 25px Manrope;overflow-wrap:anywhere}.study-calc-result .decimal{display:block;color:#b9a9ce;font-size:12px;margin-top:4px}.study-calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.study-calc-keys button{min-height:43px;border:1px solid #ffffff12;border-radius:11px;background:#282137;color:#eee5ff;font-size:16px;font-weight:700}.study-calc-keys button.op{background:#39264f;color:#d9bdff}.study-calc-keys button.equals{background:linear-gradient(110deg,var(--accent,#a879ff),var(--accent2,#7041c3));color:white}.study-calc-note{font-size:10px;color:var(--muted);line-height:1.5;margin:11px 2px 0}.study-error{color:#ff9eae;font-size:11px;margin-top:5px}.study-nav-icon{font-size:20px;line-height:1}@media(max-width:390px){.nav button{padding:3px 7px;font-size:9px}.study-calc-keys{gap:5px}.study-calc-keys button{min-height:40px}}
+
+/* Home card customization */
+.day-card-backpack-art{display:block;position:absolute;z-index:1;right:4%;top:50%;transform:translateY(-50%);width:43%;height:78%;display:grid;place-items:center;font-size:clamp(74px,22vw,126px);line-height:1;filter:drop-shadow(0 10px 15px #09041488);pointer-events:none;transition:all .22s ease}
+.hero.hero-day-card .day-card-backpack-art{display:grid!important}
+.hero.hero-day-card.hero-empty .day-card-backpack-art{display:grid!important}
+.hero.hero-day-card.card-art-left .day-card-backpack-art{left:2%;right:auto}
+.hero.hero-day-card.card-art-left .day-card-status-copy{margin-left:auto;text-align:right}
+.hero.hero-day-card.card-art-center .day-card-backpack-art{left:50%;right:auto;transform:translate(-50%,-50%);opacity:.28;width:58%}
+.hero.hero-day-card.card-art-center .day-card-status-copy{width:100%!important;max-width:100%!important}
+.hero.hero-day-card.card-art-right .day-card-backpack-art{right:2%;left:auto}
+.hero.hero-day-card.card-art-small .day-card-backpack-art{font-size:clamp(55px,16vw,88px);width:34%;height:65%}
+.hero.hero-day-card.card-art-medium .day-card-backpack-art{font-size:clamp(74px,22vw,126px);width:43%;height:78%}
+.hero.hero-day-card.card-art-large .day-card-backpack-art{font-size:clamp(92px,27vw,150px);width:50%;height:88%}
+.card-custom-preview{position:relative;display:flex;align-items:center;justify-content:space-between;overflow:hidden;min-height:112px;padding:15px 16px;margin:12px 0 17px;border:1px solid #9864e477;border-radius:18px;background:linear-gradient(125deg,#302052,#191626 72%)}
+.card-custom-preview-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;max-width:60%}.card-custom-preview-copy b{font:800 15px Manrope;color:#fff}.card-custom-preview-copy small{font-size:10px;color:#c0b4d2;line-height:1.4}
+.card-custom-preview-art{position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:65px;filter:drop-shadow(0 7px 10px #0008);transition:all .2s ease}
+.card-art-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 17px}.card-art-choice{min-width:0;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:#171321;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:5px}.card-art-choice span{font-size:27px;line-height:1.35}.card-art-choice b{font-size:10px;font-weight:700}.card-art-choice.selected{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft)}
+.card-custom-segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:7px 0 16px;border:1px solid var(--line);border-radius:13px;background:#100d1b}.card-custom-segments button{min-width:0;padding:9px 3px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:10px}.card-custom-segments button.selected{background:linear-gradient(110deg,var(--accent),var(--accent2));color:#fff;font-weight:800}.card-custom-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 9px}.card-custom-actions button{width:100%;padding:11px;border-radius:12px}.card-custom-reset{background:transparent;border:1px solid #9a7db6;color:var(--text);font-weight:700}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym" id="ownerUnlockTrigger" title="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
@@ -719,7 +737,7 @@ body.owner-unlocked .owner-only{display:flex!important}
 <div class="day-card-clock"><span id="dayCardClock">13:11</span><small id="dayCardSeconds">00</small></div>
 <div class="day-card-status">
 <div class="day-card-status-copy"><div class="eyebrow">ТВОЙ ШКОЛЬНЫЙ ДЕНЬ</div><h2 id="dayCardTitle">На сегодня все</h2><p id="dayCardSubtitle">Уроки на сегодня закончились. Можно отдохнуть!</p></div>
-</div><div class="day-card-backpack-glow" aria-hidden="true"></div><img class="day-card-backpack-art" src="./assets/19797-no-bg-preview%20(carve.photos).png" alt="" aria-hidden="true"><div class="day-card-times"><div><span>ПЕРВЫЙ УРОК</span><b id="dayFirstLesson">—</b></div><div><span>КОНЕЦ УРОКОВ</span><b id="dayLastLesson">—</b></div></div>
+</div><div class="day-card-backpack-glow" aria-hidden="true"></div><div class="day-card-backpack-art" id="dayCardArt" aria-hidden="true">📚</div><div class="day-card-times"><div><span>ПЕРВЫЙ УРОК</span><b id="dayFirstLesson">—</b></div><div><span>КОНЕЦ УРОКОВ</span><b id="dayLastLesson">—</b></div></div>
 </div></div>
 <div class="head"><strong>Сегодня по плану</strong><button class="link" onclick="page('schedule')">Всё расписание →</button></div>
 <div class="home-overview"><div id="today"></div><div id="homeTasks"></div></div>
@@ -776,6 +794,23 @@ body.owner-unlocked .owner-only{display:flex!important}
 <button class="background-choice bg-ocean" data-background-choice="ocean" onclick="setBackground('ocean')"><span></span><b>Океан</b><small>Холодные оттенки</small></button>
 <button class="background-choice bg-newyear" data-background-choice="newyear" onclick="setBackground('newyear')"><span></span><b>Золотой Новый год</b><small>Снег и тёплое сияние</small></button>
 </div>
+</div>
+<div class="card settings-card card-customization" id="cardCustomization">
+<div class="settings-section-title"><span class="settings-section-icon">✦</span><div><b>Кастомизация карточки</b><p class="hint">Выбери изображение для главной карточки</p></div></div>
+<div class="card-custom-preview" id="cardCustomPreview"><div class="card-custom-preview-copy"><b>Твой школьный день</b><small>Всё важное — в одном месте</small></div><div class="card-custom-preview-art" id="cardCustomPreviewArt">📚</div></div>
+<div class="settings-control-label">Изображение</div>
+<div class="card-art-choices">
+<button type="button" class="card-art-choice" data-card-art="books" onclick="selectCardArt('books')"><span>📚</span><b>Книги</b></button>
+<button type="button" class="card-art-choice" data-card-art="headphones" onclick="selectCardArt('headphones')"><span>🎧</span><b>Наушники</b></button>
+<button type="button" class="card-art-choice" data-card-art="laptop" onclick="selectCardArt('laptop')"><span>💻</span><b>Ноутбук</b></button>
+<button type="button" class="card-art-choice" data-card-art="cat" onclick="selectCardArt('cat')"><span>🐱</span><b>Кот</b></button>
+</div>
+<div class="settings-control-label">Положение изображения</div>
+<div class="card-custom-segments"><button type="button" data-card-position="left" onclick="selectCardPosition('left')">Слева</button><button type="button" data-card-position="center" onclick="selectCardPosition('center')">По центру</button><button type="button" data-card-position="right" onclick="selectCardPosition('right')">Справа</button></div>
+<div class="settings-control-label">Размер изображения</div>
+<div class="card-custom-segments"><button type="button" data-card-size="small" onclick="selectCardSize('small')">Маленький</button><button type="button" data-card-size="medium" onclick="selectCardSize('medium')">Стандартный</button><button type="button" data-card-size="large" onclick="selectCardSize('large')">Большой</button></div>
+<div class="card-custom-actions"><button type="button" class="card-custom-reset" onclick="resetCardCustomization()">Сбросить</button><button type="button" class="btn" onclick="applyCardCustomization()">Применить</button></div>
+<p class="hint">Изменения сохраняются на этом устройстве. Изображение автоматически подстраивается под карточку.</p>
 </div>
 <div class="settings-section-caption">ВОЗМОЖНОСТИ</div>
 <div class="settings-tools">
@@ -896,13 +931,20 @@ function updateDailyMotivation(now=new Date()){
  const index=((day%BLYM_DAILY_MOTIVATIONS.length)+BLYM_DAILY_MOTIVATIONS.length)%BLYM_DAILY_MOTIVATIONS.length;
  el.textContent=BLYM_DAILY_MOTIVATIONS[index];
 }
+const CARD_ARTS={books:'📚',headphones:'🎧',laptop:'💻',cat:'🐱'};
+function cardPrefs(){let p=data.profile.cardCustomization||{};return{art:CARD_ARTS[p.art]?p.art:'books',position:['left','center','right'].includes(p.position)?p.position:'right',size:['small','medium','large'].includes(p.size)?p.size:'medium'}}
+function paintCardCustomization(){let p=cardPrefs(),hero=document.querySelector('.hero.hero-day-card'),art=document.getElementById('dayCardArt'),preview=document.getElementById('cardCustomPreview'),previewArt=document.getElementById('cardCustomPreviewArt');if(hero){hero.classList.remove('card-art-left','card-art-center','card-art-right','card-art-small','card-art-medium','card-art-large');hero.classList.add('card-art-'+p.position,'card-art-'+p.size)}if(art)art.textContent=CARD_ARTS[p.art];if(preview){preview.classList.remove('card-art-left','card-art-center','card-art-right','card-art-small','card-art-medium','card-art-large');preview.classList.add('card-art-'+p.position,'card-art-'+p.size)}if(previewArt){previewArt.textContent=CARD_ARTS[p.art];previewArt.style.left=p.position==='left'?'8%':p.position==='center'?'50%':'auto';previewArt.style.right=p.position==='right'?'8%':'auto';previewArt.style.transform=p.position==='center'?'translate(-50%,-50%)':'translateY(-50%)';previewArt.style.fontSize=p.size==='small'?'45px':p.size==='large'?'82px':'65px'}document.querySelectorAll('[data-card-art]').forEach(b=>b.classList.toggle('selected',b.dataset.cardArt===p.art));document.querySelectorAll('[data-card-position]').forEach(b=>b.classList.toggle('selected',b.dataset.cardPosition===p.position));document.querySelectorAll('[data-card-size]').forEach(b=>b.classList.toggle('selected',b.dataset.cardSize===p.size))}
+function updateCardPref(key,value){data.profile.cardCustomization={...cardPrefs(),[key]:value};paintCardCustomization()}
+function selectCardArt(v){if(CARD_ARTS[v])updateCardPref('art',v)}function selectCardPosition(v){if(['left','center','right'].includes(v))updateCardPref('position',v)}function selectCardSize(v){if(['small','medium','large'].includes(v))updateCardPref('size',v)}
+function applyCardCustomization(){data.profile.cardCustomization=cardPrefs();localStorage.setItem(KEY,JSON.stringify(data));paintCardCustomization();toast('Карточка обновлена 💜')}
+function resetCardCustomization(){data.profile.cardCustomization={art:'books',position:'right',size:'medium'};paintCardCustomization();applyCardCustomization()}
 function renderHome(){
 let now=new Date(),clock=now.toTimeString().slice(0,5),list=data.lessons.filter(x=>x.day===today).sort((a,b)=>a.start.localeCompare(b.start)),current=list.find(x=>x.start<=clock&&clock<x.end),next=list.find(x=>x.start>clock),featured=current||next;
 document.getElementById('date').textContent=now.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'});
 let hour=now.getHours()+now.getMinutes()/60,greeting=hour>=6&&hour<10.5?'Доброе утро':hour>=10.5&&hour<15?'Добрый день':hour>=15&&hour<22?'Добрый вечер':'Доброй ночи';
 document.getElementById('greet').textContent=greeting+(data.profile.name?', '+esc(data.profile.name):'')+'! 👋';
 updateDailyMotivation(now);
-document.getElementById('dayCardDate').textContent=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('dayCardDate').textContent=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});paintCardCustomization();
 document.getElementById('dayCardClock').textContent=now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',hour12:false});
 document.getElementById('dayCardSeconds').textContent=String(now.getSeconds()).padStart(2,'0');
 let first=list[0],last=list[list.length-1],finished=list.length&&clock>=last.end,percent=100,caption='день завершён',headline='На сегодня все',subline='Уроки на сегодня закончились. Можно отдохнуть!';
