@@ -688,6 +688,17 @@ body.owner-unlocked .owner-only{display:flex!important}
   .day-card-backpack-art{right:0;top:50%;width:46%;height:78%}
   .hero.hero-day-card.hero-empty .day-card-status-copy{width:59%;max-width:59%}
 }
+
+/* BLYM Telegram channel card */
+.blym-telegram-card{position:relative;display:flex;align-items:center;gap:14px;margin:22px 0 24px;padding:17px;border:1px solid #a879ff55;border-radius:22px;background:radial-gradient(ellipse at 100% 0%,#8d55d833,transparent 52%),linear-gradient(135deg,#21172f,#14111f 72%);box-shadow:inset 0 1px 0 #ffffff12,0 12px 30px #0003;overflow:hidden}
+.blym-telegram-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#a879ff35,#7041c333);border:1px solid #c5a5ff55;color:#d9c2ff}
+.blym-telegram-mark svg{width:27px;height:27px;fill:currentColor}
+.blym-telegram-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.blym-telegram-kicker{font-size:9px;font-weight:800;letter-spacing:1.8px;color:#c5a5ff}
+.blym-telegram-copy strong{font:800 14px Manrope,sans-serif;color:#fff}
+.blym-telegram-copy>span:last-child{font-size:11px;line-height:1.45;color:#aaa0ba}
+.blym-telegram-button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:11px 13px;border-radius:13px;background:linear-gradient(110deg,#a879ff,#7041c3);color:#fff;text-decoration:none;font-size:11px;font-weight:800;box-shadow:0 5px 16px #8050c744}
+@media(max-width:390px){.blym-telegram-card{gap:10px;padding:13px;border-radius:19px}.blym-telegram-mark{width:40px;height:40px;flex-basis:40px;border-radius:13px}.blym-telegram-copy strong{font-size:12px}.blym-telegram-copy>span:last-child{font-size:10px}.blym-telegram-button{padding:10px 9px;font-size:10px}}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="brand-script" aria-label="Blym" id="ownerUnlockTrigger" title="Blym">Blym</div><div><div class="tag">ТВОЁ ШКОЛЬНОЕ<br>ПРОСТРАНСТВО</div></div></div><div class="date" id="date"></div></header>
@@ -706,6 +717,11 @@ body.owner-unlocked .owner-only{display:flex!important}
 <div class="head"><strong>Сегодня по плану</strong><button class="link" onclick="page('schedule')">Всё расписание →</button></div>
 <div class="home-overview"><div id="today"></div><div id="homeTasks"></div></div>
 <div class="home-task-count" id="homeTaskCount" hidden>0 осталось</div>
+<div class="blym-telegram-card">
+ <div class="blym-telegram-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M27.5 5.3 23.4 26c-.3 1.5-1.2 1.9-2.5 1.2l-6.8-5-3.3 3.2c-.4.4-.7.7-1.4.7l.5-6.9L22.4 8.5c.5-.5-.1-.8-.8-.3L7.1 17.6l-6.5-2c-1.4-.4-1.4-1.4.3-2.1L25.4 4c1.2-.4 2.3.3 2.1 1.3Z" transform="translate(2 0) scale(.92 1)"/></svg></div>
+ <div class="blym-telegram-copy"><span class="blym-telegram-kicker">BLYM В TELEGRAM</span><strong>Будь на связи с BLYM 💜</strong><span>Новости, обновления и полезное для учёбы — в нашем канале.</span></div>
+ <a class="blym-telegram-button" href="https://t.me/blymks" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram-канал BLYM">Подписаться <span aria-hidden="true">↗</span></a>
+</div>
 <div class="head quick-head"><strong>Быстрые действия</strong></div>
 <div class="quick-actions">
 <button class="quick-action" onclick="page('schedule')"><span class="quick-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M10 4v6M22 4v6M5 13h22M10 18h4M18 18h4M10 23h4"/></svg></span><span>Расписание</span></button>
